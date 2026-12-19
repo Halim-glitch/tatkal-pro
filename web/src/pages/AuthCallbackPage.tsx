@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { fetchMyProfile } from '../lib/api';
+import { fetchAuthSession, signOutSession } from '../lib/auth';
 import { ROLE_ROUTE_MAP } from '../lib/types';
 import { BrandLogo } from '../components/BrandLogo';
 
@@ -11,20 +10,24 @@ export function AuthCallbackPage() {
 
   useEffect(() => {
     (async () => {
-      const { data, error } = await supabase.auth.getSession();
-      if (error || !data.session?.user) {
+      try {
+        const res = await fetchAuthSession();
+        if (!res.authenticated || !res.profile) {
+          setMessage('Session could not be verified. Redirecting to login…');
+          setTimeout(() => navigate('/', { replace: true }), 1400);
+          return;
+        }
+        if (!res.profile.is_active) {
+          await signOutSession();
+          setMessage('Account is inactive or unavailable. Redirecting…');
+          setTimeout(() => navigate('/', { replace: true }), 1400);
+          return;
+        }
+        navigate(ROLE_ROUTE_MAP[res.profile.role], { replace: true });
+      } catch {
         setMessage('Session could not be verified. Redirecting to login…');
         setTimeout(() => navigate('/', { replace: true }), 1400);
-        return;
       }
-      const profile = await fetchMyProfile(data.session.user.id);
-      if (!profile || !profile.is_active) {
-        await supabase.auth.signOut({ scope: 'local' });
-        setMessage('Account is inactive or unavailable. Redirecting…');
-        setTimeout(() => navigate('/', { replace: true }), 1400);
-        return;
-      }
-      navigate(ROLE_ROUTE_MAP[profile.role], { replace: true });
     })();
   }, [navigate]);
 

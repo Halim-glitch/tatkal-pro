@@ -1,0 +1,9 @@
+name = "tatkal-pro-staging"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tatkal-pro-staging-db"
+database_id = "49a43813-8f72-4081-adf7-9e6d5c078171"

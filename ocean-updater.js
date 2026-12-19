@@ -1,5 +1,5 @@
 /**
- * TATKAL PRO UPDATER — Supabase app_releases primary + R2 fallback (installed NSIS only).
+ * TATKAL PRO UPDATER — Cloudflare Pages /api/releases primary + R2 fallback (installed NSIS only).
  * Portable builds are skipped.
  */
 const { app, BrowserWindow, ipcMain } = require('electron');
@@ -18,9 +18,20 @@ const R2_BASE = (
 const LATEST_URL =
   process.env.OCEAN_UPDATE_LATEST_URL || `${R2_BASE}/latest.json`;
 
-const SUPABASE_LATEST_RELEASE_URL =
+function getConfiguredApiBaseUrl() {
+  try {
+    const cfgPath = path.join(__dirname, 'config', 'server.json');
+    if (fs.existsSync(cfgPath)) {
+      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      if (cfg && cfg.apiBaseUrl) return String(cfg.apiBaseUrl).replace(/\/+$/, '');
+    }
+  } catch (_) {}
+  return (process.env.API_BASE_URL || 'https://tatkal-pro-staging.pages.dev').replace(/\/+$/, '');
+}
+
+const CLOUDFLARE_LATEST_RELEASE_URL =
   process.env.HUMERA_LATEST_RELEASE_URL ||
-  'https://cynzyddafxgwhezmviog.supabase.co/functions/v1/latest-release?channel=stable';
+  `${getConfiguredApiBaseUrl()}/api/releases?channel=stable`;
 
 /** @type {import('electron').BrowserWindow | null} */
 let updaterWindow = null;
@@ -347,8 +358,8 @@ function createUpdaterWindow() {
   return updaterWindow;
 }
 
-async function fetchSupabaseReleaseManifest() {
-  const endpoint = new URL(SUPABASE_LATEST_RELEASE_URL);
+async function fetchCloudflareReleaseManifest() {
+  const endpoint = new URL(CLOUDFLARE_LATEST_RELEASE_URL);
   endpoint.searchParams.set('_ts', String(Date.now()));
   const raw = await fetchText(endpoint.toString(), 10000);
   const payload = JSON.parse(raw);
@@ -361,7 +372,7 @@ async function fetchSupabaseReleaseManifest() {
     throw new Error('Published release URL must use HTTPS');
   }
   return {
-    source: 'supabase',
+    source: 'cloudflare',
     version: String(rel.version).trim(),
     releaseChannel: String(rel.release_channel || 'stable').trim(),
     url: parsedUrl.toString(),
@@ -402,10 +413,10 @@ async function fetchR2ReleaseManifest() {
 
 async function fetchLatestManifest() {
   try {
-    const supa = await fetchSupabaseReleaseManifest();
-    if (supa) return supa;
+    const cfRel = await fetchCloudflareReleaseManifest();
+    if (cfRel) return cfRel;
   } catch (err) {
-    console.warn('[TATKAL UPDATER] Supabase release metadata unavailable, falling back to R2:', err?.message || err);
+    console.warn('[TATKAL UPDATER] Cloudflare release metadata unavailable, falling back to R2:', err?.message || err);
   }
   return fetchR2ReleaseManifest();
 }
@@ -634,7 +645,7 @@ function registerUpdaterIpc() {
     current: app.getVersion(),
     r2Base: R2_BASE,
     latestUrl: LATEST_URL,
-    supabaseLatestUrl: SUPABASE_LATEST_RELEASE_URL,
+    cloudflareLatestUrl: CLOUDFLARE_LATEST_RELEASE_URL,
     portable: isPortableBuild(),
     installed: isInstalledBuild(),
   }));
@@ -668,7 +679,7 @@ function registerUpdaterIpc() {
 module.exports = {
   R2_BASE,
   LATEST_URL,
-  SUPABASE_LATEST_RELEASE_URL,
+  CLOUDFLARE_LATEST_RELEASE_URL,
   compareVersions,
   downloadFile,
   sha256File,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { KeyRound } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { updateCurrentPassword } from '../lib/auth';
 import { BrandLogo } from '../components/BrandLogo';
 
 export function ResetPasswordPage() {
@@ -25,13 +25,9 @@ export function ResetPasswordPage() {
     }
     setSaving(true);
     try {
-      const { error: updateErr } = await supabase.auth.updateUser({ password });
-      if (updateErr) {
-        setError(updateErr.message);
-      } else {
-        setDone(true);
-        setTimeout(() => navigate('/', { replace: true }), 1500);
-      }
+      await updateCurrentPassword(password);
+      setDone(true);
+      setTimeout(() => navigate('/', { replace: true }), 1500);
     } catch (err) {
       setError((err as Error).message || 'Could not update password.');
     } finally {

@@ -21,17 +21,31 @@
  */
 
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const { request } = require('undici');
 
-const DEFAULT_SUPABASE_URL = 'https://cynzyddafxgwhezmviog.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_1krMB5XoRJyNHyODshFjNg_hsRcbWhQ';
+function loadServerConfig() {
+  try {
+    const cfgPath = path.join(__dirname, 'config', 'server.json');
+    if (fs.existsSync(cfgPath)) {
+      return JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    }
+  } catch (_) {}
+  return {};
+}
 
-// Public Ed25519 verification key (corresponding private key lives solely in Supabase Edge Function secrets).
-const HUMERA_LICENSE_PUBLIC_KEY_PEM = [
-  '-----BEGIN PUBLIC KEY-----',
-  'MCowBQYDK2VwAyEADI3C5OnnAZvxi05TcP4Gl4F3F5rsxG5MY4kdN1lsR7I=',
-  '-----END PUBLIC KEY-----',
-].join('\n');
+const SERVER_CFG = loadServerConfig();
+const DEFAULT_API_BASE_URL = (process.env.API_BASE_URL || SERVER_CFG.apiBaseUrl || 'https://tatkal-pro-staging.pages.dev').replace(/\/+$/, '');
+
+// Public Ed25519 verification key (private key lives solely in Cloudflare Pages secret LICENSE_SIGNING_PRIVATE_KEY_JWK).
+const HUMERA_LICENSE_PUBLIC_KEY_PEM =
+  SERVER_CFG.publicKeyPem ||
+  [
+    '-----BEGIN PUBLIC KEY-----',
+    'MCowBQYDK2VwAyEAIALvEuXC7qco+6WavHFLcJDBPGueQs1lPwjtdkdWBcA=',
+    '-----END PUBLIC KEY-----',
+  ].join('\n');
 
 const DEFAULT_TIMEOUT_MS = 15000;
 const MIN_TIMEOUT_MS = 1000;
@@ -81,9 +95,9 @@ function clampTimeout(value) {
   return Math.min(MAX_TIMEOUT_MS, Math.max(MIN_TIMEOUT_MS, Math.floor(n)));
 }
 
-function resolveEndpointUrl(baseUrlOverride, mode) {
+function resolveEndpointUrl(baseUrlOverride, _mode) {
   const base = String(
-    baseUrlOverride || process.env.HUMERA_SUPABASE_URL || DEFAULT_SUPABASE_URL
+    baseUrlOverride || process.env.API_BASE_URL || DEFAULT_API_BASE_URL
   )
     .trim()
     .replace(/\/+$/, '');
@@ -91,8 +105,7 @@ function resolveEndpointUrl(baseUrlOverride, mode) {
   if (parsed.protocol !== 'https:') {
     throw new Error('License endpoint must use HTTPS exclusively');
   }
-  const fnName = mode === 'activate' ? 'activate-license' : 'verify-license';
-  return `${base}/functions/v1/${fnName}`;
+  return `${base}/api/licenses/verify`;
 }
 
 function resolvePublicKey(publicKeyOverride) {
@@ -284,10 +297,6 @@ function createLicenseProvider(options) {
         : opts.appVersion;
   const timeoutMs = clampTimeout(opts.timeoutMs);
   const publicKeyPem = resolvePublicKey(opts.publicKeyPem);
-  const anonKey =
-    opts.anonKey ||
-    process.env.HUMERA_SUPABASE_ANON_KEY ||
-    DEFAULT_SUPABASE_ANON_KEY;
 
   return async function licenseProvider(input) {
     const { key, uuid, machine, hardwareUuid, deviceName, mode } = isPlainObject(input)
@@ -328,7 +337,7 @@ function createLicenseProvider(options) {
 
     let targetUrl;
     try {
-      targetUrl = resolveEndpointUrl(opts.supabaseUrl, mode === 'activate' ? 'activate' : 'verify');
+      targetUrl = resolveEndpointUrl(opts.apiBaseUrl, mode === 'activate' ? 'activate' : 'verify');
     } catch (_) {
       return makeResult(
         false,
@@ -366,9 +375,6 @@ function createLicenseProvider(options) {
         Accept: 'application/json',
         'x-request-id': requestId,
       };
-      if (isNonEmptyString(anonKey)) {
-        headers.apikey = anonKey;
-      }
 
       const res = await request(targetUrl, {
         method: 'POST',
@@ -568,19 +574,13 @@ async function uploadBookingCapture(input = {}, opts = {}) {
       return { ok: false, error: 'missing_capture_inputs' };
     }
 
-    const base = String(opts.supabaseUrl || process.env.HUMERA_SUPABASE_URL || DEFAULT_SUPABASE_URL)
+    const base = String(opts.apiBaseUrl || process.env.API_BASE_URL || DEFAULT_API_BASE_URL)
       .trim()
       .replace(/\/+$/, '');
-    const url = new URL(`${base}/functions/v1/upload-booking-capture`);
+    const url = new URL(`${base}/api/desktop/capture`);
     if (url.protocol !== 'https:') {
       return { ok: false, error: 'https_required' };
     }
-
-    const anonKey = isNonEmptyString(opts.supabaseAnonKey)
-      ? opts.supabaseAnonKey.trim()
-      : isNonEmptyString(process.env.HUMERA_SUPABASE_ANON_KEY)
-        ? process.env.HUMERA_SUPABASE_ANON_KEY.trim()
-        : DEFAULT_SUPABASE_ANON_KEY;
 
     const payload = JSON.stringify({
       licenseKey,
@@ -606,7 +606,6 @@ async function uploadBookingCapture(input = {}, opts = {}) {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       };
-      if (anonKey) headers.apikey = anonKey;
       const res = await request(url.toString(), {
         method: 'POST',
         headers,
@@ -627,16 +626,12 @@ async function uploadBookingCapture(input = {}, opts = {}) {
 }
 
 async function fetchPortalSupportLinks(options = {}) {
-  const baseUrl = String(options.supabaseUrl || process.env.HUMERA_SUPABASE_URL || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
-  const anonKey = String(options.supabaseAnonKey || process.env.HUMERA_SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY).trim();
-  const res = await request(`${baseUrl}/rest/v1/rpc/get_portal_support_links`, {
-    method: 'POST',
+  const baseUrl = String(options.apiBaseUrl || process.env.API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/+$/, '');
+  const res = await request(`${baseUrl}/api/portal?action=support-links`, {
+    method: 'GET',
     headers: {
-      'Content-Type': 'application/json',
-      'apikey': anonKey,
-      'Authorization': `Bearer ${anonKey}`,
+      Accept: 'application/json',
     },
-    body: '{}',
     maxRedirections: 0,
     headersTimeout: 4000,
     bodyTimeout: 4000,
@@ -645,9 +640,10 @@ async function fetchPortalSupportLinks(options = {}) {
     throw new Error(`HTTP ${res.statusCode}`);
   }
   const data = await res.body.json();
+  const links = data?.links || data || {};
   return {
-    telegram: typeof data?.telegram === 'string' ? data.telegram.trim() : '',
-    whatsapp: typeof data?.whatsapp === 'string' ? data.whatsapp.trim() : '',
+    telegram: typeof links.telegram === 'string' ? links.telegram.trim() : typeof links.telegram_url === 'string' ? links.telegram_url.trim() : '',
+    whatsapp: typeof links.whatsapp === 'string' ? links.whatsapp.trim() : typeof links.whatsapp_url === 'string' ? links.whatsapp_url.trim() : '',
   };
 }
 

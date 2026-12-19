@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, Copy, Download, ExternalLink, Eye, EyeOff, KeyRound, Lock, RefreshCw, ShieldCheck, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { getRememberPreference, setRememberPreference, supabase } from '../lib/supabase';
+import { getRememberPreference, setRememberPreference, signInWithPassword } from '../lib/auth';
 import { createLoginDemoKey, fetchLoginPublicConfig, fetchPortalInstallerLinks } from '../lib/api';
 import { type InstallerLinks, type LoginPublicConfig, ROLE_ROUTE_MAP, usernameToAuthEmail } from '../lib/types';
 import { BrandLogo } from '../components/BrandLogo';
@@ -59,15 +59,8 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       setRememberPreference(rememberSession);
-      const { data, error: signInErr } = await supabase.auth.signInWithPassword({
-        email: authEmail,
-        password,
-      });
-      if (signInErr) {
-        setError(signInErr.message);
-        return;
-      }
-      if (!data.session || !data.user) {
+      const data = await signInWithPassword(authEmail, password);
+      if (!data.session || !data.profile) {
         setError('Authentication failed: no session returned.');
         return;
       }

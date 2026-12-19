@@ -1358,7 +1358,7 @@ app.whenReady().then(async () => {
       type: 'warning',
       title: 'TATKAL PRO — Update Failed',
       message: 'The mandatory update could not be downloaded or verified.',
-      detail: `${updateResult.error || 'Please download the latest installer from https://humera-pro.vercel.app.'}\n\nIf the published update URL is invalid or temporarily unreachable, you can continue to the app or quit.`,
+      detail: `${updateResult.error || 'Please download the latest installer from https://tatkal-pro-staging.pages.dev.'}\n\nIf the published update URL is invalid or temporarily unreachable, you can continue to the app or quit.`,
       buttons: ['Continue to App', 'Quit'],
       defaultId: 0,
       cancelId: 1,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, KeyRound, LogOut, RefreshCw, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { supabase } from '../lib/supabase';
+import { updateCurrentPassword } from '../lib/auth';
 import { formatUsername, ROLE_LABEL_MAP } from '../lib/types';
 import { BrandLogo } from './BrandLogo';
 import { PortalNotificationBanner } from './PortalNotificationBanner';
@@ -60,15 +60,10 @@ export function DashboardShell({
     }
     setSavingPwd(true);
     try {
-      await supabase.auth.refreshSession().catch(() => null);
-      const { error } = await supabase.auth.updateUser({ password: newPassword });
-      if (error) {
-        setPwdError(error.message);
-      } else {
-        setPwdSuccess('Password updated successfully.');
-        setNewPassword('');
-        setConfirmPassword('');
-      }
+      await updateCurrentPassword(newPassword);
+      setPwdSuccess('Password updated successfully.');
+      setNewPassword('');
+      setConfirmPassword('');
     } catch (err) {
       setPwdError((err as Error).message || 'Could not update password.');
     } finally {
