@@ -45,7 +45,9 @@ export async function onRequestPatch(context: PagesContext): Promise<Response> {
   }
 
   const { hash, salt } = await hashPassword(password);
-  await context.env.DB.prepare('UPDATE profiles SET password_hash = ?, password_salt = ?, updated_at = ? WHERE id = ?')
+  await context.env.DB.prepare(
+    'UPDATE profiles SET password_hash = ?, password_salt = ?, must_change_password = 0, updated_at = ? WHERE id = ?',
+  )
     .bind(hash, salt, nowIso(), auth.profile.id)
     .run();
 

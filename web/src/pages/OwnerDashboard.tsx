@@ -238,7 +238,7 @@ export function OwnerDashboard() {
         fileName: autoFileName,
         fileSize: null,
         sha256: '',
-        releaseNotes: relNotes.trim() || `TATKAL PRO v${resolvedVersion} release`,
+        releaseNotes: relNotes.trim() || `NASA v${resolvedVersion} release`,
         isLatest: relLatest,
         isMandatory: relMandatory,
         isPublished: relPublished,
@@ -322,7 +322,7 @@ export function OwnerDashboard() {
 
   return (
     <DashboardShell
-      title="TATKAL PRO — Owner Master Console"
+      title="NASA — Owner Master Console"
       subtitle="Global hierarchy control, multi-tier license analytics, quota pools, releases, and audit governance"
       navItems={navItems}
       activeTab={activeTab}

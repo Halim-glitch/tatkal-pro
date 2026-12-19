@@ -26,7 +26,7 @@ function getConfiguredApiBaseUrl() {
       if (cfg && cfg.apiBaseUrl) return String(cfg.apiBaseUrl).replace(/\/+$/, '');
     }
   } catch (_) {}
-  return (process.env.API_BASE_URL || 'https://tatkal-pro-staging.pages.dev').replace(/\/+$/, '');
+  return (process.env.API_BASE_URL || 'https://nasa-dzk.pages.dev').replace(/\/+$/, '');
 }
 
 const CLOUDFLARE_LATEST_RELEASE_URL =

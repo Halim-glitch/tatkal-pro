@@ -17,8 +17,8 @@ export function ProtectedRoute({
         <div className="cyber-grid-overlay" />
         <div className="glass-card" style={{ padding: '28px 34px', textAlign: 'center' }}>
           <div className="brand-wordmark" style={{ justifyContent: 'center', marginBottom: 10 }}>
-            <span className="brand-badge">TP</span>
-            <span className="brand-gradient-text">TATKAL PRO</span>
+            <span className="brand-badge">NS</span>
+            <span className="brand-gradient-text">NASA</span>
           </div>
           <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: 13 }}>
             Verifying session & role authorization…
@@ -30,6 +30,10 @@ export function ProtectedRoute({
 
   if (!session || !profile || !profile.is_active) {
     return <Navigate to="/" replace />;
+  }
+
+  if (profile.must_change_password) {
+    return <Navigate to="/auth/reset-password" replace />;
   }
 
   if (profile.role !== allowedRole) {

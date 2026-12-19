@@ -67,7 +67,11 @@ export function LoginPage() {
 
       const verifiedProfile = await refreshProfile(data.session);
       if (verifiedProfile && verifiedProfile.is_active) {
-        navigate(ROLE_ROUTE_MAP[verifiedProfile.role], { replace: true });
+        if (verifiedProfile.must_change_password) {
+          navigate('/auth/reset-password', { replace: true });
+        } else {
+          navigate(ROLE_ROUTE_MAP[verifiedProfile.role], { replace: true });
+        }
       }
     } catch (err) {
       setError((err as Error).message || 'Login failed.');
@@ -211,7 +215,7 @@ export function LoginPage() {
 
           <button type="submit" className="btn btn-primary" disabled={submitting} style={{ marginTop: 4 }}>
             <ShieldCheck size={16} />
-            {submitting ? 'Authenticating…' : 'Login to TATKAL PRO'}
+            {submitting ? 'Authenticating…' : 'Login to NASA'}
           </button>
         </form>
 

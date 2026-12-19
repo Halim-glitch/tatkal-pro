@@ -13,8 +13,8 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
 
     return json({
       ok: ping?.ok === 1,
-      service: 'tatkal-pro-staging',
-      database: 'tatkal-pro-staging-db',
+      service: 'nasa-api',
+      database: 'nasa-db',
       tables: tables?.count ?? 0,
       timestamp: new Date().toISOString(),
     });

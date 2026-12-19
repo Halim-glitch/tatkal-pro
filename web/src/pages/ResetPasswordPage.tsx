@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { KeyRound } from 'lucide-react';
 import { updateCurrentPassword } from '../lib/auth';
+import { useAuth } from '../context/AuthContext';
+import { ROLE_ROUTE_MAP } from '../lib/types';
 import { BrandLogo } from '../components/BrandLogo';
 
 export function ResetPasswordPage() {
   const navigate = useNavigate();
+  const { profile, refreshProfile } = useAuth();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [saving, setSaving] = useState(false);
@@ -15,8 +18,8 @@ export function ResetPasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
       return;
     }
     if (password !== confirm) {
@@ -26,8 +29,10 @@ export function ResetPasswordPage() {
     setSaving(true);
     try {
       await updateCurrentPassword(password);
+      const updated = await refreshProfile();
       setDone(true);
-      setTimeout(() => navigate('/', { replace: true }), 1500);
+      const dest = updated ? ROLE_ROUTE_MAP[updated.role] : '/';
+      setTimeout(() => navigate(dest, { replace: true }), 1000);
     } catch (err) {
       setError((err as Error).message || 'Could not update password.');
     } finally {
@@ -42,7 +47,12 @@ export function ResetPasswordPage() {
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}>
           <BrandLogo height={30} />
         </div>
-        <h2 style={{ margin: '0 0 14px', fontSize: 18, textAlign: 'center' }}>Set New Password</h2>
+        <h2 style={{ margin: '0 0 8px', fontSize: 18, textAlign: 'center' }}>Set New Password</h2>
+        {profile?.must_change_password && (
+          <p style={{ margin: '0 0 14px', fontSize: 12, color: 'var(--text-secondary)', textAlign: 'center' }}>
+            First-login security requirement: please change your initial password before accessing NASA.
+          </p>
+        )}
 
         {done ? (
           <div className="pill pill-ok" style={{ padding: '10px 14px', borderRadius: 10 }}>

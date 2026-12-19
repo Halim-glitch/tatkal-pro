@@ -10,6 +10,7 @@ export interface Profile {
   is_active: boolean;
   blocked_reason?: string | null;
   cascade_blocked_by?: string | null;
+  must_change_password?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -326,7 +327,7 @@ export const CHILD_ROLE_MAP: Record<AppRole, AppRole | null> = {
   seller: null,
 };
 
-export const INTERNAL_AUTH_DOMAIN = 'humerapro.local';
+export const INTERNAL_AUTH_DOMAIN = 'nasa.local';
 
 export function usernameToAuthEmail(raw: string): string {
   const cleaned = raw.trim().toLowerCase();
@@ -338,7 +339,7 @@ export function usernameToAuthEmail(raw: string): string {
 export function formatUsername(emailOrUsername: string | null | undefined): string {
   const val = String(emailOrUsername ?? '').trim();
   if (!val) return '';
-  return val.replace(/@humerapro\.local$/i, '');
+  return val.replace(/@(nasa|humerapro)\.local$/i, '');
 }
 
 /**

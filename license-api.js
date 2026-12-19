@@ -29,21 +29,22 @@ function loadServerConfig() {
   try {
     const cfgPath = path.join(__dirname, 'config', 'server.json');
     if (fs.existsSync(cfgPath)) {
-      return JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      const raw = fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/, '');
+      return JSON.parse(raw);
     }
   } catch (_) {}
   return {};
 }
 
 const SERVER_CFG = loadServerConfig();
-const DEFAULT_API_BASE_URL = (process.env.API_BASE_URL || SERVER_CFG.apiBaseUrl || 'https://tatkal-pro-staging.pages.dev').replace(/\/+$/, '');
+const DEFAULT_API_BASE_URL = (process.env.API_BASE_URL || SERVER_CFG.apiBaseUrl || 'https://nasa-dzk.pages.dev').replace(/\/+$/, '');
 
 // Public Ed25519 verification key (private key lives solely in Cloudflare Pages secret LICENSE_SIGNING_PRIVATE_KEY_JWK).
 const HUMERA_LICENSE_PUBLIC_KEY_PEM =
   SERVER_CFG.publicKeyPem ||
   [
     '-----BEGIN PUBLIC KEY-----',
-    'MCowBQYDK2VwAyEAIALvEuXC7qco+6WavHFLcJDBPGueQs1lPwjtdkdWBcA=',
+    'MCowBQYDK2VwAyEAxRYwX57ZvCuq7Fh+I/AZkej8Snq2V8VH7iH5/dyq1ns=',
     '-----END PUBLIC KEY-----',
   ].join('\n');
 

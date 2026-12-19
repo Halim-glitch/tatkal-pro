@@ -235,7 +235,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   }
 
   const fmtRow = await context.env.DB.prepare("SELECT value FROM system_settings WHERE key = 'license_format'").first<{ value: string }>();
-  const formatTemplate = fmtRow ? JSON.parse(fmtRow.value) : 'HUMERA-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX';
+  const formatTemplate = fmtRow ? JSON.parse(fmtRow.value) : 'NASA-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX';
   const fullKey = customKey || generateLicenseKeyFromTemplate(formatTemplate);
   const keyHash = await sha256Hex(fullKey);
 

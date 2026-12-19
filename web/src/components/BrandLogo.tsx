@@ -13,7 +13,7 @@ export function BrandLogo({
   return (
     <img
       src={src}
-      alt="TATKAL PRO"
+      alt="NASA"
       style={{
         height,
         width: 'auto',

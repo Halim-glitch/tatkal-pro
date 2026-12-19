@@ -1,9 +1,9 @@
-name = "tatkal-pro-staging"
+name = "nasa"
 pages_build_output_dir = "dist"
 compatibility_date = "2025-12-01"
 compatibility_flags = ["nodejs_compat"]
 
 [[d1_databases]]
 binding = "DB"
-database_name = "tatkal-pro-staging-db"
-database_id = "49a43813-8f72-4081-adf7-9e6d5c078171"
+database_name = "nasa-db"
+database_id = "ec201db4-16e2-4298-8895-0d36c571e43c"

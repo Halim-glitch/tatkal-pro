@@ -1,10 +1,10 @@
 {
-  "name": "ocean-electron",
+  "name": "nasa-desktop",
   "version": "1.1.1",
-  "description": "TATKAL PRO — multi-profile SQLite + multi-run IRCTC",
-  "productName": "TATKAL PRO",
+  "description": "NASA — multi-profile SQLite + multi-run IRCTC",
+  "productName": "NASA",
   "main": "main.js",
-  "author": "TATKAL PRO",
+  "author": "NASA",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -25,8 +25,8 @@
     "electron-builder": "^26.0.12"
   },
   "build": {
-    "appId": "in.co.humerasoft.desktop",
-    "productName": "TATKAL PRO",
+    "appId": "in.co.nasa.desktop",
+    "productName": "NASA",
     "asarUnpack": [
       "node_modules/sql.js/dist/**"
     ],
@@ -44,6 +44,7 @@
     ],
     "win": {
       "icon": "icon.ico",
+      "executableName": "NASA",
       "target": [
         {
           "target": "nsis",
@@ -56,7 +57,9 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "TATKAL PRO"
+      "shortcutName": "NASA",
+      "uninstallDisplayName": "NASA",
+      "artifactName": "NASA Setup ${version}.${ext}"
     }
   }
 }

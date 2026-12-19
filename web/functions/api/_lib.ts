@@ -38,6 +38,7 @@ export interface DbProfile {
   blocked_by: string | null;
   blocked_at: string | null;
   cascade_blocked_by: string | null;
+  must_change_password?: number;
   created_at: string;
   updated_at: string;
 }
@@ -210,6 +211,7 @@ export function serializeProfile(row: DbProfile) {
     is_active: Boolean(row.is_active),
     blocked_reason: row.blocked_reason,
     cascade_blocked_by: row.cascade_blocked_by,
+    must_change_password: Boolean(row.must_change_password),
     created_at: row.created_at,
     updated_at: row.updated_at,
   };
@@ -230,7 +232,7 @@ export async function getAuthContext(request: Request, env: Env): Promise<{ prof
   }
 
   const profile = await env.DB.prepare(
-    'SELECT id, email, full_name, role, parent_id, is_active, blocked_reason, blocked_by, blocked_at, cascade_blocked_by, created_at, updated_at FROM profiles WHERE id = ?',
+    'SELECT id, email, full_name, role, parent_id, is_active, blocked_reason, blocked_by, blocked_at, cascade_blocked_by, must_change_password, created_at, updated_at FROM profiles WHERE id = ?',
   )
     .bind(payload.uid)
     .first<DbProfile>();

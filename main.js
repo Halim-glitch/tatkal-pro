@@ -1,6 +1,9 @@
 const { app, BrowserWindow, ipcMain, session, screen, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
+if (typeof app?.setName === 'function') {
+  app.setName('NASA');
+}
 const {
   getChromeUserAgent,
   SPOOF_CHROME_MAJOR,
@@ -1356,9 +1359,9 @@ app.whenReady().then(async () => {
   if (updateResult?.mandatoryBlocked) {
     const choice = await dialog.showMessageBox({
       type: 'warning',
-      title: 'TATKAL PRO — Update Failed',
+      title: 'NASA — Update Failed',
       message: 'The mandatory update could not be downloaded or verified.',
-      detail: `${updateResult.error || 'Please download the latest installer from https://tatkal-pro-staging.pages.dev.'}\n\nIf the published update URL is invalid or temporarily unreachable, you can continue to the app or quit.`,
+      detail: `${updateResult.error || 'Please download the latest installer from https://nasa-dzk.pages.dev.'}\n\nIf the published update URL is invalid or temporarily unreachable, you can continue to the app or quit.`,
       buttons: ['Continue to App', 'Quit'],
       defaultId: 0,
       cancelId: 1,

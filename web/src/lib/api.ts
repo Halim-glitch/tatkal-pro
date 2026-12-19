@@ -197,7 +197,7 @@ export async function provisionDownlineUser(input: {
   initialBalance?: number;
   ratePerKey?: number | null;
 }) {
-  const resolvedEmail = input.email || (input.username ? `${input.username.trim()}@humerapro.local` : '');
+  const resolvedEmail = input.email || (input.username ? `${input.username.trim()}@nasa.local` : '');
   return apiFetch('/api/users', {
     method: 'POST',
     body: JSON.stringify({

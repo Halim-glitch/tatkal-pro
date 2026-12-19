@@ -1,4 +1,4 @@
-﻿{
-    "publicKeyPem":  "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAvutVc05FLiRXWP12Lxt6fgzQcgIrCyj1CQEOJdxulLk=\n-----END PUBLIC KEY-----",
-    "apiBaseUrl":  "https://tatkal-pro-staging.pages.dev"
+{
+    "publicKeyPem":  "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAxRYwX57ZvCuq7Fh+I/AZkej8Snq2V8VH7iH5/dyq1ns=\n-----END PUBLIC KEY-----",
+    "apiBaseUrl":  "https://nasa-dzk.pages.dev"
 }
