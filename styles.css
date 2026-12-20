@@ -3816,3 +3816,184 @@ body.view-modal .modal-book {
   color: #1e293b !important;
   border-color: #cbd5e1 !important;
 }
+
+
+/* ============================================================================
+   COMPACT (~50%) TASKBAR & SHELL + UPWARD-OPENING LICENSE DETAILS (NO CLIP)
+   ============================================================================ */
+
+body.view-toolbar,
+body.view-toolbar .ocean-app,
+body.view-toolbar .ocean-form {
+  overflow: visible !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.view-toolbar .nasa-shell-panel {
+  gap: 7px !important;
+  padding: 7px 9px 9px !important;
+  min-height: 192px !important;
+  border-radius: 16px !important;
+}
+
+.nasa-taskbar {
+  min-height: 36px !important;
+  height: 38px !important;
+  padding: 4px 10px !important;
+  border-radius: 11px !important;
+  gap: 8px !important;
+  user-select: none !important;
+}
+
+.nasa-taskbar-left {
+  gap: 8px !important;
+}
+
+.nasa-emblem {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+.nasa-vdivider {
+  height: 20px !important;
+}
+
+.nasa-title-text {
+  font-size: 14px !important;
+}
+
+.nasa-tagline {
+  font-size: 9px !important;
+}
+
+.nasa-taskbar-right {
+  gap: 6px !important;
+}
+
+.nasa-license-pill {
+  padding: 4px 9px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  gap: 5px !important;
+  outline: none !important;
+}
+
+.nasa-pill-icon {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.nasa-user-pill,
+.nasa-time-pill {
+  padding: 3px 8px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  gap: 4px !important;
+}
+
+.nasa-user-icon svg,
+.nasa-time-icon {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.tb-win-btn {
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 13px !important;
+}
+
+.nasa-dash-body {
+  grid-template-columns: 132px minmax(0, 1fr) 132px !important;
+  gap: 8px !important;
+}
+
+.nasa-clock-card,
+.nasa-brand-card {
+  padding: 8px 6px !important;
+  gap: 5px !important;
+  border-radius: 13px !important;
+}
+
+.nasa-analog-dial {
+  width: 62px !important;
+  height: 62px !important;
+}
+
+.nasa-digital-box .tb-clock {
+  font-size: 13px !important;
+}
+
+.nasa-date-pill {
+  padding: 3px 8px !important;
+  font-size: 9.5px !important;
+  gap: 4px !important;
+}
+
+.nasa-date-pill svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+.nasa-action-grid {
+  padding: 7px !important;
+  gap: 6px !important;
+  border-radius: 13px !important;
+}
+
+.nasa-action-grid .tb-btn {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 5px 9px !important;
+  border-radius: 10px !important;
+  gap: 6px !important;
+}
+
+.nasa-action-grid .tb-tile-icon {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.nasa-action-grid .tb-tile-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.nasa-action-grid .tb-btn .label {
+  font-size: 11.5px !important;
+}
+
+.nasa-tile-arrow {
+  font-size: 14px !important;
+}
+
+.nasa-showcase-emblem {
+  width: 56px !important;
+  height: 56px !important;
+}
+
+.nasa-showcase-name {
+  font-size: 14px !important;
+}
+
+.nasa-showcase-sub {
+  font-size: 9.5px !important;
+}
+
+/* License Details MUST open UPWARD above the taskbar, never downward */
+.nasa-license-menu[open] > .dropdown-about {
+  position: absolute !important;
+  bottom: calc(100% + 8px) !important;
+  top: auto !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 310px !important;
+  max-height: calc(100vh - 24px) !important;
+  overflow-y: auto !important;
+  z-index: 9999 !important;
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.2) !important;
+  color: #0f172a !important;
+}
