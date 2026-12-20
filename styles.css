@@ -3687,3 +3687,132 @@ body.view-modal .btn-secondary {
 .dropdown-card .dropdown-check {
   color: #10233e !important;
 }
+
+
+/* ============================================================================
+   DAYLIGHT LAYOUT OVERHAUL: TOP-ALIGNED LICENSE MODAL, BOOK TICKETS, HISTORY,
+   ALL INNER VIEWS & LIGHT SCROLLBARS (ZERO DARK MODE)
+   ============================================================================ */
+
+/* 1. Top-aligned, unclipped License Details modal/popover */
+body.view-toolbar.toolbar-menu-open,
+body.view-toolbar.toolbar-menu-open .ocean-app,
+body.view-toolbar.toolbar-menu-open .ocean-form {
+  overflow: visible !important;
+}
+
+.nasa-license-menu[open] > .dropdown-about {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 340px !important;
+  max-height: calc(100vh - 32px) !important;
+  overflow-y: auto !important;
+  z-index: 9999 !important;
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.18) !important;
+  color: #0f172a !important;
+}
+
+/* 2. Daylight Scrollbars across all views */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9 !important;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8 !important;
+}
+
+/* 3. Book Tickets (.modal-tickets) Daylight Cards & Table */
+body.view-modal .modal-tickets,
+body.view-modal .modal-accounts,
+body.view-modal .modal-payment,
+body.view-modal .modal-proxies,
+body.view-modal .modal-tokens,
+body.view-modal .modal-history,
+body.view-modal .modal-book {
+  background: #fafbfd !important;
+  color: #0f172a !important;
+}
+
+.modal-tickets .tickets-card,
+.modal-accounts .card,
+.modal-payment .card,
+.modal-proxies .card,
+.modal-tokens .card,
+.modal-history .history-card,
+.modal-book .book-section {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+}
+
+.modal-tickets .table-head.table-ticket {
+  background: #f3f8ff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+.modal-tickets .table-row.ticket {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.modal-tickets .table-row.ticket:nth-child(even) {
+  background: #f8fafc !important;
+}
+
+.modal-tickets .ticket-train {
+  color: #1d4ed8 !important;
+}
+
+.modal-tickets .ticket-bold,
+.modal-tickets .ticket-name {
+  color: #0f172a !important;
+}
+
+/* 4. History & Nested History Views Daylight */
+.history-table-head {
+  background: #f3f8ff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+.history-row {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+  box-shadow: none !important;
+}
+
+.history-row.is-alt {
+  background: #f8fafc !important;
+}
+
+.history-row .col-pnr {
+  color: #059669 !important;
+  text-shadow: none !important;
+}
+
+.empty-state,
+.empty-state strong,
+.empty-state p {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
