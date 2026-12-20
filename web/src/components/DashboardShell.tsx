@@ -103,9 +103,10 @@ export function DashboardShell({
             style={{
               padding: 13,
               borderRadius: 'var(--radius-md)',
-              background: 'linear-gradient(155deg, rgba(19, 34, 68, 0.86), rgba(9, 15, 34, 0.94))',
-              border: '1px solid rgba(96, 165, 250, 0.26)',
-              boxShadow: 'inset 0 1px 0 rgba(224, 242, 254, 0.14)',
+              background: 'linear-gradient(155deg, #ffffff, #f3f8ff)',
+              border: '1px solid #cbd5e1',
+              boxShadow: '0 6px 16px rgba(15, 23, 42, 0.06)',
+              color: '#0f172a',
               display: 'flex',
               flexDirection: 'column',
               gap: 8,
@@ -190,7 +191,7 @@ export function DashboardShell({
                     Welcome to {profile.full_name?.trim() || formatUsername(profile.email)}
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>
-                    Signed in as {ROLE_LABEL_MAP[profile.role]} (@{formatUsername(profile.email)}) • TATKAL PRO Console
+                    Signed in as {ROLE_LABEL_MAP[profile.role]} (@{formatUsername(profile.email)}) • NASA Console
                   </div>
                 </div>
               </div>

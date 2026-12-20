@@ -4,7 +4,7 @@ const { screen } = require('electron');
 const LAYOUT = {
   shell: {
     /** Slim, wide & locked NASA dashboard toolbar — expands upward cleanly for menus */
-    toolbar: { minWidth: 860, height: 186, minHeight: 186, menuHeight: 520 },
+    toolbar: { minWidth: 860, height: 212, minHeight: 212, menuHeight: 540 },
     modal: {
       book: { width: 960, height: 680, minWidth: 840, minHeight: 560 },
       default: { width: 880, height: 580, minWidth: 760, minHeight: 480 },
