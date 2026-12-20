@@ -3,8 +3,8 @@ const { screen } = require('electron');
 /** Shared window sizes — tune here for all Ocean windows. */
 const LAYOUT = {
   shell: {
-    /** Bottom toolbar only — expands upward when Settings/About menu opens */
-    toolbar: { minWidth: 720, height: 86, minHeight: 78, menuHeight: 460 },
+    /** Redesigned NASA glassmorphic dashboard toolbar */
+    toolbar: { minWidth: 900, height: 324, minHeight: 290, menuHeight: 480 },
     modal: {
       book: { width: 960, height: 680, minWidth: 840, minHeight: 560 },
       default: { width: 880, height: 580, minWidth: 760, minHeight: 480 },

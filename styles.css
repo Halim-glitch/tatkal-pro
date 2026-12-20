@@ -3067,3 +3067,502 @@ body.view-modal .modal-panel .accounts-stats > span {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================================
+   NASA Glassmorphic Top Taskbar & 3-Column Dashboard Redesign (UI/CSS Only)
+   ============================================================================ */
+
+body.view-toolbar .nasa-shell-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 14px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 12% 0%, rgba(224, 242, 254, 0.96), rgba(241, 245, 249, 0.95) 55%, rgba(226, 232, 240, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 40px rgba(15, 23, 42, 0.16);
+  color: #0f294a;
+}
+
+.nasa-taskbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(224, 242, 254, 0.72));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 18px rgba(15, 41, 74, 0.08);
+  -webkit-app-region: drag;
+}
+
+.nasa-taskbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nasa-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.nasa-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nasa-vdivider {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, transparent, rgba(15, 41, 74, 0.28), transparent);
+}
+
+.nasa-title-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nasa-title-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0b4db8;
+}
+
+.nasa-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  font-style: italic;
+  color: #1d4ed8;
+  opacity: 0.85;
+}
+
+.nasa-taskbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  -webkit-app-region: no-drag;
+}
+
+.nasa-license-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1d7afc, #0a58ca);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 14px rgba(13, 110, 253, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  list-style: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nasa-license-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(13, 110, 253, 0.42);
+}
+
+.nasa-pill-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.nasa-pill-arrow {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.nasa-user-pill,
+.nasa-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #0f294a;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.nasa-user-icon svg,
+.nasa-time-icon {
+  width: 16px;
+  height: 16px;
+  color: #1d7afc;
+}
+
+.nasa-win-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.tb-win-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.tb-win-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.tb-minimize {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+}
+
+.tb-close.tb-win-btn {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+}
+
+.nasa-dash-body {
+  display: grid;
+  grid-template-columns: 184px 1fr 184px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.nasa-clock-card,
+.nasa-brand-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.78));
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 22px rgba(15, 41, 74, 0.08);
+  position: relative;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+
+.nasa-analog-dial {
+  width: 104px;
+  height: 104px;
+  filter: drop-shadow(0 6px 14px rgba(13, 110, 253, 0.18));
+}
+
+.nasa-digital-box {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.nasa-digital-box .tb-clock {
+  color: #0f294a !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.nasa-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d7afc, #0a58ca);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nasa-date-pill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nasa-action-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-app-region: no-drag;
+}
+
+.nasa-action-grid .tb-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 6px 16px rgba(15, 23, 42, 0.14);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nasa-action-grid .tb-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 22px rgba(15, 23, 42, 0.18);
+}
+
+.nasa-action-grid .tb-btn .label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  flex: 1;
+  text-align: left;
+}
+
+.nasa-tile-arrow {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1;
+}
+
+.nasa-tile-full {
+  grid-column: 1 / -1;
+}
+
+.tb-btn-emerald {
+  background: linear-gradient(135deg, #10b981, #047857);
+}
+
+.nasa-action-grid .tb-settings-menu {
+  width: 100%;
+}
+
+.nasa-showcase-emblem {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(13, 110, 253, 0.2);
+  overflow: hidden;
+}
+
+.nasa-showcase-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nasa-showcase-rule {
+  width: 72%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(15, 41, 74, 0.22), transparent);
+}
+
+.nasa-showcase-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0b4db8;
+}
+
+.nasa-showcase-sub {
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  color: #1e40af;
+}
+
+.nasa-showcase-wave {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -14px;
+  height: 30px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(13, 110, 253, 0.2));
+}
+
+
+/* ============================================================================
+   ANTIQUE-COLORFUL FULL SUITE OVERRIDES (NO DARK MODE ANYWHERE)
+   Warm Ivory (#F7F3E8) -> Sky Azure (#E9F2FA), Antique Brass (#B8862D/#D4A843)
+   ============================================================================ */
+
+:root {
+  --bg: rgba(247, 243, 232, 0.92);
+  --panel: rgba(255, 253, 248, 0.97);
+  --panel-2: rgba(233, 242, 250, 0.92);
+  --text: #10233e;
+  --muted: #4b5e78;
+  --line: rgba(184, 134, 45, 0.28);
+  --line-strong: rgba(184, 134, 45, 0.55);
+  --antique-gold: #b8862d;
+  --antique-gold-bright: #d4a843;
+}
+
+body.view-toolbar .nasa-shell-panel {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(212, 168, 67, 0.14), transparent 45%),
+    linear-gradient(145deg, #f7f3e8 0%, #eef5fb 52%, #e9f2fa 100%) !important;
+  border: 1.5px solid rgba(184, 134, 45, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 18px 42px rgba(16, 35, 62, 0.15) !important;
+  color: #10233e !important;
+}
+
+.nasa-taskbar {
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.92), rgba(233, 242, 250, 0.84)) !important;
+  border: 1px solid rgba(184, 134, 45, 0.36) !important;
+}
+
+.nasa-clock-card,
+.nasa-brand-card {
+  background: linear-gradient(160deg, rgba(255, 253, 248, 0.95), rgba(233, 242, 250, 0.86)) !important;
+  border: 1px solid rgba(184, 134, 45, 0.34) !important;
+}
+
+.nasa-action-grid {
+  background: rgba(255, 253, 248, 0.68) !important;
+  border: 1px solid rgba(184, 134, 45, 0.28) !important;
+}
+
+/* Inner Views / Modals (New Ticket, Book Tickets, Tokens, Settings, IRCTC ID, Payment, History) */
+body.view-modal {
+  background: linear-gradient(155deg, #f7f3e8 0%, #eef5fb 55%, #e9f2fa 100%) !important;
+  color: #10233e !important;
+}
+
+body.view-modal .modal-panel,
+body.view-modal .editor-panel {
+  background: rgba(255, 253, 248, 0.95) !important;
+  border: 1.5px solid rgba(184, 134, 45, 0.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 36px rgba(16, 35, 62, 0.12) !important;
+  color: #10233e !important;
+}
+
+body.view-modal .modal-head {
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.96), rgba(233, 242, 250, 0.9)) !important;
+  border-bottom: 1.5px solid rgba(184, 134, 45, 0.32) !important;
+  color: #10233e !important;
+}
+
+body.view-modal .modal-head h2,
+body.view-modal .modal-title-row h2 {
+  color: #0b4db8 !important;
+}
+
+body.view-modal .modal-close {
+  background: linear-gradient(135deg, #fb7185, #e11d48) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+body.view-modal .field > span,
+body.view-modal label > span,
+body.view-modal .section-head,
+body.view-modal .section-title {
+  color: #294161 !important;
+  font-weight: 700;
+}
+
+body.view-modal input,
+body.view-modal select,
+body.view-modal textarea {
+  background: #ffffff !important;
+  color: #10233e !important;
+  border: 1px solid rgba(184, 134, 45, 0.38) !important;
+  border-radius: 10px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+body.view-modal input:focus,
+body.view-modal select:focus,
+body.view-modal textarea:focus {
+  outline: none !important;
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16) !important;
+}
+
+body.view-modal .btn-primary {
+  background: linear-gradient(135deg, #1d7afc, #0a58ca) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 6px 16px rgba(13, 110, 253, 0.25) !important;
+}
+
+body.view-modal .btn-secondary {
+  background: linear-gradient(135deg, #fffdf8, #e9f2fa) !important;
+  color: #10233e !important;
+  border: 1px solid rgba(184, 134, 45, 0.42) !important;
+}
+
+.dropdown-card {
+  background: rgba(255, 253, 248, 0.98) !important;
+  color: #10233e !important;
+  border: 1.5px solid rgba(184, 134, 45, 0.45) !important;
+  box-shadow: 0 18px 40px rgba(16, 35, 62, 0.18) !important;
+}
+
+.dropdown-item {
+  color: #10233e !important;
+}
+
+.dropdown-item:hover {
+  background: rgba(233, 242, 250, 0.9) !important;
+}
+
+.about-stat {
+  background: rgba(233, 242, 250, 0.65) !important;
+  border: 1px solid rgba(184, 134, 45, 0.28) !important;
+  color: #10233e !important;
+}
+
+.about-stat strong {
+  color: #0b4db8 !important;
+  font-variant-numeric: tabular-nums;
+}

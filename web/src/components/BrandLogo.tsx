@@ -1,6 +1,6 @@
 export function BrandLogo({
   height = 30,
-  variant = 'light',
+  variant = 'dark',
 }: {
   height?: number;
   variant?: 'light' | 'dark';

@@ -569,144 +569,228 @@
 
       <div id="toast" class="toast" hidden></div>
 
-      <nav class="ocean-toolbar" aria-label="NASA toolbar">
-        <details class="tb-brand-menu">
-          <summary class="tb-brand" aria-label="Open brand menu">
-            <span class="tb-brand-mark" aria-hidden="true">
-              <img src="./assets/brand/tatkal-pro-app-icon.svg" alt="" />
+      <nav class="ocean-toolbar nasa-shell-panel" aria-label="NASA toolbar">
+        <!-- Top Glassmorphic Taskbar -->
+        <header class="nasa-taskbar">
+          <div class="nasa-taskbar-left">
+            <span class="nasa-emblem" aria-hidden="true">
+              <img src="./assets/brand/tatkal-pro-app-icon.svg" alt="NASA" />
             </span>
-            <span class="tb-brand-text">
-              <span class="tb-brand-name">TATKAL</span>
-            </span>
-            <span class="tb-pro">
-              <span class="tb-pro-dot" aria-hidden="true"></span>
-              <span>PRO</span>
-              <svg class="tb-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <div class="dropdown-card dropdown-about">
-            <div class="dropdown-title">
-              <strong>About NASA</strong>
-              <span class="about-license-subtitle">License</span>
+            <span class="nasa-vdivider" aria-hidden="true"></span>
+            <div class="nasa-title-stack">
+              <span class="nasa-title-text">NASA</span>
+              <span class="nasa-tagline">Fast &bull; Smart &bull; Reliable</span>
             </div>
-            <div class="about-grid mini">
-              <div class="about-stat">
-                <span>License</span>
-                <strong class="about-license-key">—</strong>
-              </div>
-              <div class="about-stat">
-                <span>Days remaining</span>
-                <strong class="about-license-days">—</strong>
-              </div>
-              <div class="about-stat">
-                <span>Version</span>
-                <strong class="about-app-version">—</strong>
-              </div>
-            </div>
-            <div class="support-row">
-              <button type="button" class="support-btn" data-action="support-whatsapp" aria-label="WhatsApp support">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.1A9.9 9.9 0 0 0 3.1 16.3L2 22l5.9-1.1A9.9 9.9 0 1 0 12 2.1Zm0 18.1c-1.3 0-2.5-.3-3.6-.9l-.3-.2-3.5.7.7-3.4-.2-.3a7.7 7.7 0 1 1 6.9 4.1Zm4.4-5.7c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1-.2.2-.7.7-.8.8-.2.2-.3.2-.6.1-.2-.1-.9-.3-1.7-1a6.6 6.6 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.5.1-.2 0-.4-.1-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 1-1 2.4s1 2.9 1.1 3.1c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-1 .2-1.1 0-.1-.2-.2-.4-.3Z"/></svg>
-              </button>
-              <button type="button" class="support-btn" data-action="support-telegram" aria-label="Telegram support">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.7 18.9 20c-.2 1-1 1.3-1.8.8l-5-3.7-2.4 2.4c-.2.2-.4.4-.8.4l.4-5.2L18.7 6c.3-.3-.1-.5-.4-.3L7.3 12.6l-5.1-1.6c-1.1-.3-1.1-1 .2-1.5L20 3.8c.9-.3 1.7.2 1.8.9Z"/></svg>
-              </button>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm" data-action="reset-key">Reset key</button>
           </div>
-        </details>
 
-        <div class="tb-actions">
-          <button type="button" class="tb-btn tb-book tb-btn-purple" data-editor-tab="journey" data-action="book-open">
-            <span class="tb-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linejoin="round" d="M4 7.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.2 2.2 0 0 0 0 4.6v2.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.2 2.2 0 0 0 0-4.6V7.5Z"/>
-                <path stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" d="M12 9v6M9 12h6"/>
-              </svg>
-            </span>
-            <span class="label">New Ticket</span>
-          </button>
-          <button type="button" class="tb-btn tb-btn-blue" data-editor-tab="tickets" data-action="open-tickets">
-            <span class="tb-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="#ffffff" d="M12 3c-4 0-6.5 1.8-6.5 5v8.2c0 1.4 1.1 2.5 2.5 2.5l-1 1.8h2.3l1.2-1.8h3l1.2 1.8H17l-1-1.8c1.4 0 2.5-1.1 2.5-2.5V8c0-3.2-2.5-5-6.5-5Zm-3.8 13a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm7.6 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM16.5 11.5h-9V7.5h9v4Z"/>
-              </svg>
-            </span>
-            <span class="label">Book Tickets</span>
-          </button>
-          <button type="button" class="tb-btn tb-btn-green tb-tile-tokens" data-editor-tab="tokens" data-action="open-tokens">
-            <span class="tb-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <ellipse cx="12" cy="7" rx="7" ry="3" fill="#ffffff"/>
-                <path fill="#ffffff" d="M5 10.2v2.4c0 1.7 3.1 3 7 3s7-1.3 7-3v-2.4c-1.5 1.1-4.1 1.8-7 1.8s-5.5-.7-7-1.8Zm0 4.6v2.4c0 1.7 3.1 3 7 3s7-1.3 7-3v-2.4c-1.5 1.1-4.1 1.8-7 1.8s-5.5-.7-7-1.8Z"/>
-              </svg>
-            </span>
-            <span class="label">Tokens</span>
-          </button>
-          <details class="tb-settings-menu">
-            <summary class="tb-btn tb-settings tb-btn-orange" aria-label="Open settings menu">
-              <span class="tb-tile-icon" aria-hidden="true">
+          <div class="nasa-taskbar-right">
+            <details class="tb-brand-menu nasa-license-menu">
+              <summary class="tb-brand nasa-license-pill" aria-label="Open license details">
+                <svg class="nasa-pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M12 2 4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2Zm-1 13.4-3.2-3.2 1.4-1.4 1.8 1.8 4.2-4.2 1.4 1.4L11 15.4Z"/>
+                </svg>
+                <span>License Details</span>
+                <span class="nasa-pill-arrow" aria-hidden="true">&rsaquo;</span>
+              </summary>
+              <div class="dropdown-card dropdown-about">
+                <div class="dropdown-title">
+                  <strong>About NASA</strong>
+                  <span class="about-license-subtitle">License</span>
+                </div>
+                <div class="about-grid mini">
+                  <div class="about-stat">
+                    <span>License</span>
+                    <strong class="about-license-key">—</strong>
+                  </div>
+                  <div class="about-stat">
+                    <span>Days remaining</span>
+                    <strong class="about-license-days">—</strong>
+                  </div>
+                  <div class="about-stat">
+                    <span>Version</span>
+                    <strong class="about-app-version">—</strong>
+                  </div>
+                </div>
+                <div class="support-row">
+                  <button type="button" class="support-btn" data-action="support-whatsapp" aria-label="WhatsApp support">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.1A9.9 9.9 0 0 0 3.1 16.3L2 22l5.9-1.1A9.9 9.9 0 1 0 12 2.1Zm0 18.1c-1.3 0-2.5-.3-3.6-.9l-.3-.2-3.5.7.7-3.4-.2-.3a7.7 7.7 0 1 1 6.9 4.1Zm4.4-5.7c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1-.2.2-.7.7-.8.8-.2.2-.3.2-.6.1-.2-.1-.9-.3-1.7-1a6.6 6.6 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.5.1-.2 0-.4-.1-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 1-1 2.4s1 2.9 1.1 3.1c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-1 .2-1.1 0-.1-.2-.2-.4-.3Z"/></svg>
+                  </button>
+                  <button type="button" class="support-btn" data-action="support-telegram" aria-label="Telegram support">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.7 18.9 20c-.2 1-1 1.3-1.8.8l-5-3.7-2.4 2.4c-.2.2-.4.4-.8.4l.4-5.2L18.7 6c.3-.3-.1-.5-.4-.3L7.3 12.6l-5.1-1.6c-1.1-.3-1.1-1 .2-1.5L20 3.8c.9-.3 1.7.2 1.8.9Z"/></svg>
+                  </button>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="reset-key">Reset key</button>
+              </div>
+            </details>
+
+            <div class="nasa-user-pill" title="Active User">
+              <span class="nasa-user-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
-                  <path fill="#ffffff" d="m19.4 13 .1-1-.1-1 2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.4 8.8a.5.5 0 0 0 .1.6l2 1.6-.1 1 .1 1-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.8 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.2 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>
+                  <path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.8 0-7 2-7 4.4V20h14v-1.6c0-2.4-3.2-4.4-7-4.4Z"/>
                 </svg>
               </span>
-              <span class="label">Settings <svg class="tb-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-            </summary>
-            <div class="dropdown-card dropdown-settings">
-              <label class="dropdown-check" title="Password aur Sign In aap khud karenge">
-                <input type="checkbox" id="optManualLogin" />
-                <span>Manual Login</span>
-              </label>
-              <button type="button" class="dropdown-item" data-action="settings-proxy" data-editor-tab="proxy">Proxy</button>
-              <button type="button" class="dropdown-item" data-action="settings-export">Export</button>
-              <button type="button" class="dropdown-item" data-action="settings-import">Import</button>
-              <div class="dropdown-submenu">
-                <span class="dropdown-submenu-label">Cleanup</span>
-                <button type="button" class="dropdown-item" data-action="cleanup-cache">Clear cache</button>
-                <button type="button" class="dropdown-item" data-action="cleanup-forms">Clear forms</button>
-                <button type="button" class="dropdown-item" data-action="cleanup-runs">Clear runs</button>
-              </div>
+              <span>User: <strong class="about-license-subtitle">Active</strong></span>
             </div>
-          </details>
-          <button type="button" class="tb-btn tb-btn-blue tb-tile-irctc" data-editor-tab="login" data-action="open-accounts">
-            <span class="tb-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
-                <path fill="#ffffff" d="M12 12a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 1.8c-2.9 0-5.2 1.4-5.2 3.2v.6h10.4V17c0-1.8-2.3-3.2-5.2-3.2Z"/>
-              </svg>
-            </span>
-            <span class="label">IRCTC ID</span>
-          </button>
-          <button type="button" class="tb-btn tb-btn-pink tb-tile-payment" data-editor-tab="payment" data-action="open-payment">
-            <span class="tb-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="#ffffff" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9H3V6.5Zm0 4.5h18v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5V11Zm3.5 3.5a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2h-4Z"/>
-              </svg>
-            </span>
-            <span class="label">Payment</span>
-          </button>
-          <button type="button" class="tb-btn tb-btn-cyan tb-tile-history" data-editor-tab="history" data-action="open-history">
-            <span class="tb-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4.5V9h4.5"/>
-                <path fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 8.2V12l2.8 1.8"/>
-              </svg>
-            </span>
-            <span class="label">History</span>
-          </button>
-        </div>
 
-        <div class="tb-meta">
-          <div class="tb-clock-box">
-            <span id="toolbarClock" class="tb-clock">00:00:00</span>
-            <span id="toolbarDate" class="tb-date">--/--/----</span>
+            <div class="nasa-time-pill" aria-label="System date">
+              <svg class="nasa-time-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/>
+              </svg>
+              <span id="toolbarDate" class="tb-date">--/--/----</span>
+            </div>
+
+            <div class="nasa-win-controls">
+              <button type="button" class="tb-win-btn tb-minimize" aria-label="Minimize" title="Minimize">&minus;</button>
+              <button type="button" id="closeAppBtn" class="tb-close tb-win-btn" aria-label="Close" title="Close application">&times;</button>
+            </div>
+            <button type="button" id="clearEditorBtn" hidden>Clear</button>
           </div>
-          <span class="tb-avatar-ring" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path fill="#e0f2fe" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.8 0-7 2-7 4.4V20h14v-1.6c0-2.4-3.2-4.4-7-4.4Z"/>
-            </svg>
-          </span>
-          <button type="button" id="closeAppBtn" class="tb-close" aria-label="Close" title="Close application">×</button>
-          <button type="button" id="clearEditorBtn" hidden>Clear</button>
+        </header>
+
+        <!-- 3-Column Dashboard Body -->
+        <div class="nasa-dash-body">
+          <!-- Left Panel: Clock & Date Card -->
+          <section class="nasa-clock-card" aria-label="Clock and Date">
+            <div class="nasa-analog-dial" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#0d6efd" stroke-width="4"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#dbeafe" stroke-width="1"/>
+                <g stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="60" y1="12" x2="60" y2="19"/>
+                  <line x1="60" y1="101" x2="60" y2="108"/>
+                  <line x1="12" y1="60" x2="19" y2="60"/>
+                  <line x1="101" y1="60" x2="108" y2="60"/>
+                  <line x1="84" y1="18.4" x2="80.5" y2="24.5"/>
+                  <line x1="101.6" y1="36" x2="95.5" y2="39.5"/>
+                  <line x1="101.6" y1="84" x2="95.5" y2="80.5"/>
+                  <line x1="84" y1="101.6" x2="80.5" y2="95.5"/>
+                  <line x1="36" y1="101.6" x2="39.5" y2="95.5"/>
+                  <line x1="18.4" y1="84" x2="24.5" y2="80.5"/>
+                  <line x1="18.4" y1="36" x2="24.5" y2="39.5"/>
+                  <line x1="36" y1="18.4" x2="39.5" y2="24.5"/>
+                </g>
+                <line x1="60" y1="60" x2="60" y2="26" stroke="#0f294a" stroke-width="3.6" stroke-linecap="round"/>
+                <line x1="60" y1="60" x2="42" y2="84" stroke="#0f294a" stroke-width="3" stroke-linecap="round"/>
+                <line x1="60" y1="60" x2="92" y2="60" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="4" fill="#ef4444"/>
+              </svg>
+            </div>
+            <div class="tb-clock-box nasa-digital-box">
+              <span id="toolbarClock" class="tb-clock">00:00:00</span>
+            </div>
+            <div class="nasa-date-pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1Zm12 7H5v10h14V9Z"/>
+              </svg>
+              <span>Live System Clock</span>
+            </div>
+          </section>
+
+          <!-- Center Panel: 7 Action Tiles -->
+          <div class="tb-actions nasa-action-grid">
+            <button type="button" class="tb-btn tb-book tb-btn-blue nasa-tile-ticket" data-editor-tab="journey" data-action="book-open">
+              <span class="tb-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linejoin="round" d="M4 7.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.2 2.2 0 0 0 0 4.6v2.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.2 2.2 0 0 0 0-4.6V7.5Z"/>
+                  <path stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" d="M12 9v6M9 12h6"/>
+                </svg>
+              </span>
+              <span class="label">New Ticket</span>
+              <span class="nasa-tile-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <button type="button" class="tb-btn tb-btn-green nasa-tile-book" data-editor-tab="tickets" data-action="open-tickets">
+              <span class="tb-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path fill="#ffffff" d="M12 3c-4 0-6.5 1.8-6.5 5v8.2c0 1.4 1.1 2.5 2.5 2.5l-1 1.8h2.3l1.2-1.8h3l1.2 1.8H17l-1-1.8c1.4 0 2.5-1.1 2.5-2.5V8c0-3.2-2.5-5-6.5-5Zm-3.8 13a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm7.6 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM16.5 11.5h-9V7.5h9v4Z"/>
+                </svg>
+              </span>
+              <span class="label">Book Tickets</span>
+              <span class="nasa-tile-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <button type="button" class="tb-btn tb-btn-purple tb-tile-tokens" data-editor-tab="tokens" data-action="open-tokens">
+              <span class="tb-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <ellipse cx="12" cy="7" rx="7" ry="3" fill="#ffffff"/>
+                  <path fill="#ffffff" d="M5 10.2v2.4c0 1.7 3.1 3 7 3s7-1.3 7-3v-2.4c-1.5 1.1-4.1 1.8-7 1.8s-5.5-.7-7-1.8Zm0 4.6v2.4c0 1.7 3.1 3 7 3s7-1.3 7-3v-2.4c-1.5 1.1-4.1 1.8-7 1.8s-5.5-.7-7-1.8Z"/>
+                </svg>
+              </span>
+              <span class="label">Tokens</span>
+              <span class="nasa-tile-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <details class="tb-settings-menu">
+              <summary class="tb-btn tb-settings tb-btn-orange" aria-label="Open settings menu">
+                <span class="tb-tile-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="#ffffff" d="m19.4 13 .1-1-.1-1 2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.4 8.8a.5.5 0 0 0 .1.6l2 1.6-.1 1 .1 1-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.8 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.2 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>
+                  </svg>
+                </span>
+                <span class="label">Settings</span>
+                <span class="nasa-tile-arrow" aria-hidden="true">&rsaquo;</span>
+              </summary>
+              <div class="dropdown-card dropdown-settings">
+                <label class="dropdown-check" title="Password aur Sign In aap khud karenge">
+                  <input type="checkbox" id="optManualLogin" />
+                  <span>Manual Login</span>
+                </label>
+                <button type="button" class="dropdown-item" data-action="settings-proxy" data-editor-tab="proxy">Proxy</button>
+                <button type="button" class="dropdown-item" data-action="settings-export">Export</button>
+                <button type="button" class="dropdown-item" data-action="settings-import">Import</button>
+                <div class="dropdown-submenu">
+                  <span class="dropdown-submenu-label">Cleanup</span>
+                  <button type="button" class="dropdown-item" data-action="cleanup-cache">Clear cache</button>
+                  <button type="button" class="dropdown-item" data-action="cleanup-forms">Clear forms</button>
+                  <button type="button" class="dropdown-item" data-action="cleanup-runs">Clear runs</button>
+                </div>
+              </div>
+            </details>
+
+            <button type="button" class="tb-btn tb-btn-cyan tb-tile-irctc" data-editor-tab="login" data-action="open-accounts">
+              <span class="tb-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+                  <path fill="#ffffff" d="M12 12a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 1.8c-2.9 0-5.2 1.4-5.2 3.2v.6h10.4V17c0-1.8-2.3-3.2-5.2-3.2Z"/>
+                </svg>
+              </span>
+              <span class="label">IRCTC ID</span>
+              <span class="nasa-tile-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <button type="button" class="tb-btn tb-btn-pink tb-tile-payment" data-editor-tab="payment" data-action="open-payment">
+              <span class="tb-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path fill="#ffffff" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9H3V6.5Zm0 4.5h18v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5V11Zm3.5 3.5a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2h-4Z"/>
+                </svg>
+              </span>
+              <span class="label">Payment</span>
+              <span class="nasa-tile-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <button type="button" class="tb-btn tb-btn-emerald tb-tile-history nasa-tile-full" data-editor-tab="history" data-action="open-history">
+              <span class="tb-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4.5V9h4.5"/>
+                  <path fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 8.2V12l2.8 1.8"/>
+                </svg>
+              </span>
+              <span class="label">History</span>
+              <span class="nasa-tile-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+          </div>
+
+          <!-- Right Panel: Brand Showcase Card -->
+          <aside class="nasa-brand-card" aria-label="NASA Branding">
+            <div class="nasa-showcase-emblem">
+              <img src="./assets/brand/tatkal-pro-app-icon.svg" alt="NASA" />
+            </div>
+            <div class="nasa-showcase-rule" aria-hidden="true"></div>
+            <div class="nasa-showcase-name">NASA</div>
+            <div class="nasa-showcase-sub">Powered by NASA</div>
+            <div class="nasa-showcase-wave" aria-hidden="true"></div>
+          </aside>
         </div>
       </nav>
     </div>
