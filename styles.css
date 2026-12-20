@@ -3634,3 +3634,56 @@ body.view-modal .btn-secondary {
   color: #0b4db8 !important;
   font-variant-numeric: tabular-nums;
 }
+
+
+/* ============================================================================
+   FIX: TOP TASKBAR Z-INDEX, LICENSE DETAILS POPOVER & LIGHT-THEME TEXT
+   ============================================================================ */
+
+.nasa-taskbar {
+  position: relative;
+  z-index: 120;
+}
+
+.nasa-license-menu {
+  position: relative;
+  z-index: 130;
+  -webkit-app-region: no-drag;
+}
+
+.nasa-license-pill {
+  position: relative;
+  z-index: 131;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
+.nasa-license-menu > .dropdown-about {
+  top: calc(100% + 10px) !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: 0 !important;
+  z-index: 250 !important;
+}
+
+.nasa-action-grid .tb-settings-menu > .dropdown-settings {
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+  left: 0 !important;
+  z-index: 250 !important;
+}
+
+.dropdown-title,
+.dropdown-title strong {
+  color: #10233e !important;
+}
+
+.dropdown-card .dropdown-title span,
+.dropdown-card .about-stat span,
+.dropdown-card .license-card span {
+  color: #4b5e78 !important;
+}
+
+.dropdown-card .dropdown-check {
+  color: #10233e !important;
+}

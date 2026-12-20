@@ -1289,6 +1289,58 @@
       .panel-toast[hidden] {
         display: none !important;
       }
+      /* ====================================================================
+         NASA LIGHT ANTIQUE-COLORFUL TICKET PANEL OVERRIDES (NO DARK MODE)
+         ==================================================================== */
+      :root {
+        color-scheme: light !important;
+        --ink: #10233e !important;
+        --muted: #4b5e78 !important;
+        --line: rgba(184, 134, 45, 0.36) !important;
+      }
+      .panel {
+        border: 1.5px solid rgba(184, 134, 45, 0.55) !important;
+        background:
+          radial-gradient(65% 55% at 8% 12%, rgba(212, 168, 67, 0.16), transparent 62%),
+          radial-gradient(65% 55% at 92% 12%, rgba(56, 189, 248, 0.18), transparent 60%),
+          linear-gradient(160deg, #f7f3e8 0%, #eef5fb 55%, #e9f2fa 100%) !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.96),
+          0 12px 28px rgba(16, 35, 62, 0.18) !important;
+        color: #10233e !important;
+      }
+      .panel-head,
+      .head,
+      .tp-head {
+        background: linear-gradient(135deg, rgba(255, 253, 248, 0.95), rgba(233, 242, 250, 0.88)) !important;
+        border-bottom: 1px solid rgba(184, 134, 45, 0.32) !important;
+        color: #10233e !important;
+      }
+      .ocean-brand-name {
+        color: #0b4db8 !important;
+      }
+      .status-box,
+      .tp-card,
+      .pair-card,
+      .ticket-box,
+      .footer,
+      .tp-footer {
+        background: rgba(255, 253, 248, 0.88) !important;
+        border-color: rgba(184, 134, 45, 0.32) !important;
+        color: #10233e !important;
+      }
+      .panel input,
+      .panel select {
+        background: #ffffff !important;
+        color: #10233e !important;
+        border: 1px solid rgba(184, 134, 45, 0.42) !important;
+      }
+      .panel .btn-secondary,
+      .panel .btn-ghost {
+        background: linear-gradient(135deg, #fffdf8, #e9f2fa) !important;
+        color: #10233e !important;
+        border: 1px solid rgba(184, 134, 45, 0.42) !important;
+      }
     </style>
   </head>
   <body>

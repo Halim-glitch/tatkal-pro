@@ -680,11 +680,17 @@ function formatAboutDays(leftDays) {
   return String(leftDays);
 }
 
-function applyAboutInfo({ key = '', leftDays = null, version = '' } = {}) {
+function applyAboutInfo({ key = '', leftDays = null, version = '', username = '', userName = '', email = '', keyName = '' } = {}) {
   const licenseKey = String(key || '').trim() || '—';
   const daysText = formatAboutDays(leftDays);
   const versionText = String(version || '').trim() || '—';
   const subtitle = licenseKey !== '—' ? `License ${licenseKey}` : 'License';
+  const dynamicUser = String(username || userName || email || keyName || (licenseKey !== '—' ? licenseKey.slice(0, 13) : '')).trim() || '—';
+
+  const userLabelEl = document.getElementById('toolbarUserLabel');
+  if (userLabelEl) {
+    userLabelEl.textContent = dynamicUser;
+  }
 
   document.querySelectorAll('.about-license-key').forEach((el) => {
     el.textContent = licenseKey;
