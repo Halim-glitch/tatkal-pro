@@ -98,7 +98,7 @@ function multiPanelBounds(workArea, panelW, panelH, count, gap = LAYOUT.ticketPa
 const MAX_PAIRS_PER_JOURNEY = 4;
 
 function toolbarShellWidth(workArea) {
-  return Math.min(1180, Math.max(960, workArea.width - 40));
+  return Math.min(980, Math.max(880, workArea.width - 80));
 }
 
 function getModalPreset(modalKind = 'default') {

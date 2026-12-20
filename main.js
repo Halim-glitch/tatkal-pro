@@ -741,7 +741,7 @@ function openModalShell(modalName) {
     hasShadow: true,
     resizable: true,
     autoHideMenuBar: true,
-    title: 'TATKAL PRO',
+    title: 'NASA',
     ...(APP_ICON ? { icon: APP_ICON } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload-ui.js'),
@@ -876,7 +876,7 @@ function createNewsWindow() {
     maximizable: false,
     show: false,
     autoHideMenuBar: true,
-    title: 'TATKAL PRO',
+    title: 'NASA',
     backgroundColor: '#071426',
     ...(APP_ICON ? { icon: APP_ICON } : {}),
     webPreferences: {
@@ -941,7 +941,7 @@ function createLicenseWindow() {
     minimizable: false,
     show: false,
     autoHideMenuBar: true,
-    title: 'TATKAL PRO',
+    title: 'NASA',
     backgroundColor: '#050a14',
     ...(APP_ICON ? { icon: APP_ICON } : {}),
     webPreferences: {
@@ -985,7 +985,7 @@ function showLicenseNotice(type, message, detail) {
   return dialog
     .showMessageBox({
       type,
-      title: 'TATKAL PRO',
+      title: 'NASA',
       message,
       detail,
       buttons: ['OK'],
@@ -1124,7 +1124,7 @@ async function runLicenseGate() {
     const choice = await dialog
       .showMessageBox({
         type: 'error',
-        title: 'TATKAL PRO',
+        title: 'NASA',
         message: 'Unable to verify your license right now.',
         detail: `${shortReason(result)}\n\nCheck your internet connection and try again.`,
         buttons: ['Retry', 'Quit'],
@@ -1260,7 +1260,7 @@ function createControlWindow() {
     hasShadow: true,
     resizable: true,
     backgroundColor: '#00000000',
-    title: 'TATKAL PRO',
+    title: 'NASA',
     ...(APP_ICON ? { icon: APP_ICON } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload-ui.js'),
