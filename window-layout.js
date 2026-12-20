@@ -3,8 +3,8 @@ const { screen } = require('electron');
 /** Shared window sizes — tune here for all Ocean windows. */
 const LAYOUT = {
   shell: {
-    /** Compact half-size NASA dashboard toolbar — expands upward when menu opens */
-    toolbar: { minWidth: 740, height: 210, minHeight: 196, menuHeight: 430 },
+    /** Slim, wide & locked NASA dashboard toolbar — expands upward cleanly for menus */
+    toolbar: { minWidth: 860, height: 186, minHeight: 186, menuHeight: 520 },
     modal: {
       book: { width: 960, height: 680, minWidth: 840, minHeight: 560 },
       default: { width: 880, height: 580, minWidth: 760, minHeight: 480 },
@@ -98,7 +98,7 @@ function multiPanelBounds(workArea, panelW, panelH, count, gap = LAYOUT.ticketPa
 const MAX_PAIRS_PER_JOURNEY = 4;
 
 function toolbarShellWidth(workArea) {
-  return Math.min(820, Math.max(740, workArea.width - 120));
+  return Math.min(1100, Math.max(920, workArea.width - 48));
 }
 
 function getModalPreset(modalKind = 'default') {
