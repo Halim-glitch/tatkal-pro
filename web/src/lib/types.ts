@@ -414,3 +414,40 @@ export interface DemoSuccessImage {
   image_data_url: string;
   created_at: string;
 }
+
+export type SuccessCardThemeId =
+  | 'electric-blue'
+  | 'midnight-gold'
+  | 'rose-pink'
+  | 'fresh-green'
+  | 'neon-violet'
+  | 'sunset-orange'
+  | 'ocean-teal'
+  | 'soft-lavender'
+  | 'sky-blue'
+  | 'mint-aqua';
+
+export type SuccessCardThemeMode = 'fixed' | 'sequential' | 'random';
+
+export interface SuccessCardSettings {
+  themeMode: SuccessCardThemeMode;
+  fixedThemeId: SuccessCardThemeId;
+  cardWidth: number;
+  padding: number;
+  fontSize: number;
+  borderRadius: number;
+  shadowStrength: number;
+  headerBg: string;
+  successStripBg: string;
+  footerBg: string;
+  autoHideUserId: boolean;
+  hiddenUserIdLabel: string;
+  showHiddenUserIdRow: boolean;
+  maskPnr: boolean;
+  showRouteRow: boolean;
+  showPaymentRow: boolean;
+  showTagsRow: boolean;
+  showFooterRow: boolean;
+  animationEnabled: boolean;
+  notificationDurationSec: number;
+}

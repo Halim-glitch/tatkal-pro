@@ -18,6 +18,7 @@ import type {
   Profile,
   RolePaymentRate,
   SellerBonusStatus,
+  SuccessCardSettings,
   SupportLinks,
   UserPaymentRate,
 } from './types';
@@ -996,4 +997,19 @@ export async function deleteDemoSuccessImages(ids: string[]): Promise<{ ok: bool
   });
   if (error) throw error;
   return data as { ok: boolean; deleted_count: number };
+}
+
+export async function fetchSuccessCardSettings(): Promise<Partial<SuccessCardSettings> | null> {
+  const { data, error } = await supabase
+    .from('system_settings')
+    .select('value')
+    .eq('key', 'success_card_settings')
+    .maybeSingle();
+  if (error) throw error;
+  if (!data || !data.value || typeof data.value !== 'object') return null;
+  return data.value as Partial<SuccessCardSettings>;
+}
+
+export async function saveSuccessCardSettings(settings: SuccessCardSettings): Promise<void> {
+  await updateSystemSetting('success_card_settings', settings);
 }

@@ -115,12 +115,18 @@ async function generateQrBase64(qrText) {
   }
 }
 
-function getDesktopPrintFolder() {
-  let desktop = '';
-  try {
-    desktop = app.getPath('desktop');
-  } catch {
-    desktop = path.join(process.env.USERPROFILE || process.env.HOME || '.', 'Desktop');
+function getDesktopPrintFolder(customDesktopDir) {
+  let desktop = String(customDesktopDir || '').trim();
+  if (!desktop) {
+    try {
+      desktop = app.getPath('desktop');
+    } catch {
+      desktop = path.join(process.env.USERPROFILE || process.env.HOME || '.', 'Desktop');
+    }
+    if (!fs.existsSync(desktop) && process.env.OneDrive) {
+      const od = path.join(process.env.OneDrive, 'Desktop');
+      if (fs.existsSync(od)) desktop = od;
+    }
   }
   const folder = path.join(desktop, 'Tatkal Pro');
   if (!fs.existsSync(folder)) {
@@ -577,8 +583,62 @@ async function printTicket(fullApiResponse) {
   }
 }
 
+/**
+ * Print an existing, valid non-empty PDF file via Electron's OS print dialog.
+ * Never alters booking status or triggers a new booking/payment.
+ */
+async function printSavedPdf(pdfPath) {
+  const target = String(pdfPath || '').trim();
+  if (!target || !fs.existsSync(target)) {
+    return { ok: false, error: 'PDF file not found on Desktop' };
+  }
+  let stat;
+  try {
+    stat = fs.statSync(target);
+  } catch (e) {
+    return { ok: false, error: e?.message || 'Cannot read PDF file' };
+  }
+  if (!stat.size || stat.size < 100) {
+    return { ok: false, error: 'PDF file is empty or invalid' };
+  }
+  const win = new BrowserWindow({
+    show: false,
+    width: 900,
+    height: 1100,
+    webPreferences: {
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+      plugins: true,
+    },
+  });
+  try {
+    await win.loadFile(target);
+    await new Promise((r) => setTimeout(r, 500));
+    const printers = typeof win.webContents.getPrintersAsync === 'function'
+      ? await win.webContents.getPrintersAsync().catch(() => [])
+      : [];
+    if (Array.isArray(printers) && printers.length === 0) {
+      return { ok: false, error: 'No printers available on this system' };
+    }
+    return await new Promise((resolve) => {
+      win.webContents.print({ silent: false, printBackground: true }, (success, failureReason) => {
+        if (success) resolve({ ok: true });
+        else resolve({ ok: false, error: failureReason || 'Print cancelled or no printer ready' });
+      });
+    });
+  } catch (e) {
+    return { ok: false, error: e?.message || String(e) };
+  } finally {
+    try {
+      if (!win.isDestroyed()) win.destroy();
+    } catch (_) {}
+  }
+}
+
 module.exports = {
   printTicket,
+  printSavedPdf,
   mapJourneyData,
   getDesktopPrintFolder,
 };

@@ -116,7 +116,62 @@
         box-shadow:
           inset 0 0 0 1px rgba(253, 224, 71, 0.48),
           inset 0 1px 0 rgba(167, 243, 208, 0.72);
+        animation: tatkalSuccessFadeIn 220ms ease-out;
       }
+      @keyframes tatkalSuccessFadeIn {
+        from { opacity: 0.75; transform: translateY(3px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.is-success .panel { animation: none !important; }
+      }
+      /* 10 Success Themes */
+      body.is-success[data-success-theme="electric-blue"] .panel { border-color: #0ea5e9; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); color: #0f172a; }
+      body.is-success[data-success-theme="midnight-gold"] .panel { border-color: #f59e0b; background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; }
+      body.is-success[data-success-theme="rose-pink"] .panel { border-color: #ec4899; background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%); color: #0f172a; }
+      body.is-success[data-success-theme="fresh-green"] .panel { border-color: #22c55e; background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); color: #0f172a; }
+      body.is-success[data-success-theme="neon-violet"] .panel { border-color: #8b5cf6; background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%); color: #0f172a; }
+      body.is-success[data-success-theme="sunset-orange"] .panel { border-color: #f97316; background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%); color: #0f172a; }
+      body.is-success[data-success-theme="ocean-teal"] .panel { border-color: #14b8a6; background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%); color: #0f172a; }
+      body.is-success[data-success-theme="soft-lavender"] .panel { border-color: #a855f7; background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%); color: #0f172a; }
+      body.is-success[data-success-theme="sky-blue"] .panel { border-color: #3b82f6; background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%); color: #0f172a; }
+      body.is-success[data-success-theme="mint-aqua"] .panel { border-color: #10b981; background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); color: #0f172a; }
+
+      /* Plain labels for Home IP / PT / API on success (no circles/pills) */
+      body.is-success .row.three { gap: 4px; background: rgba(255,255,255,0.88); border-radius: 7px; padding: 2px 6px; border: 1px solid rgba(15,23,42,0.1); }
+      body.is-success[data-success-theme="midnight-gold"] .row.three { background: rgba(15,23,42,0.85); border-color: rgba(245,158,11,0.3); }
+      body.is-success .row.three .field-pill { background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 4px !important; }
+      body.is-success .row.three .field-pill + .field-pill { border-left: 1px solid rgba(100,116,139,0.4) !important; padding-left: 8px !important; }
+
+      /* Compact Document Output Bar (PDF Saved / Print Ticket) */
+      .doc-bar {
+        display: none;
+        margin: 0 5px 4px;
+        padding: 3px 6px;
+        border-radius: 8px;
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #e2e8f0;
+        font-size: 9.5px;
+        font-weight: 700;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .doc-bar.is-visible { display: flex; }
+      .doc-bar.is-err { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+      .doc-bar-actions { display: inline-flex; gap: 4px; flex-shrink: 0; }
+      .doc-btn {
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: rgba(30, 41, 59, 0.9);
+        color: #f8fafc;
+        border-radius: 5px;
+        padding: 2px 6px;
+        font-size: 9px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .doc-btn:hover { background: #0284c7; border-color: #38bdf8; }
 
       /* Header Row: cyan monitor orb + station + vertical separator + neon green PAIR badge + red power */
       .panel-head {
@@ -1467,6 +1522,15 @@
           </span>
           <span class="run-metrics" id="runMetrics">AVL-0|0</span>
         </div>
+      </div>
+
+      <div id="docBar" class="doc-bar" aria-live="polite">
+        <span id="docMsg" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        <span class="doc-bar-actions">
+          <button type="button" id="docOpenBtn" class="doc-btn hidden">Open PDF</button>
+          <button type="button" id="docFolderBtn" class="doc-btn hidden">Open folder</button>
+          <button type="button" id="docPrintBtn" class="doc-btn hidden">Print ticket</button>
+        </span>
       </div>
 
       <div id="ptFareWrap" class="pt-fare-wrap" aria-hidden="true">

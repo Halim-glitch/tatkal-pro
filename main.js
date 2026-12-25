@@ -258,6 +258,21 @@ function emitPanelStatus(journeyId, pairIndex, message) {
   }
 }
 
+function emitPanelDocumentStatus(journeyId, pairIndex, payload) {
+  if (!journeyId) return;
+  const key = panelKey(journeyId, pairIndex);
+  const win = ticketPanelWindows.get(key);
+  if (win && !win.isDestroyed()) {
+    try {
+      win.webContents.send('panel:doc-status', {
+        journeyId,
+        pairIndex: pairIndex || 1,
+        ...(payload || {}),
+      });
+    } catch (_) {}
+  }
+}
+
 /**
  * Direct API / APP booking success — LOCAL completion only.
  * Order: mark IRCTC ID BOOKED -> SQLite history -> history broadcast -> local ERS PDF.
@@ -346,18 +361,36 @@ async function handleOceanApiBookingSuccess(sessionId, pnr, fullData) {
           dtoData.pnrNumber),
     );
     if (hasPrintableDto) {
+      emitPanelDocumentStatus(journeyId, pairIndex, { state: 'saving' });
       setImmediate(() => {
         try {
           const ticketPrinter = require('./ticket-printer');
           Promise.resolve(ticketPrinter.printTicket(dtoData))
             .then((r) => {
-              if (r?.ok) console.log('[TATKAL Print] OK', r.path);
-              else console.warn('[TATKAL Print]', r?.error || 'failed');
+              if (r?.ok) {
+                console.log('[TATKAL Print] OK', r.path);
+                emitPanelDocumentStatus(journeyId, pairIndex, { state: 'saved', path: r.path });
+              } else {
+                const errMsg = r?.error || 'PDF save failed';
+                console.warn('[TATKAL Print]', errMsg);
+                emitPanelDocumentStatus(journeyId, pairIndex, { state: 'error', error: errMsg });
+              }
             })
-            .catch((e) => console.warn('[TATKAL Print]', e?.message || e));
+            .catch((e) => {
+              const errMsg = e?.message || String(e);
+              console.warn('[TATKAL Print]', errMsg);
+              emitPanelDocumentStatus(journeyId, pairIndex, { state: 'error', error: errMsg });
+            });
         } catch (e) {
-          console.warn('[TATKAL Print] load failed', e?.message || e);
+          const errMsg = e?.message || String(e);
+          console.warn('[TATKAL Print] load failed', errMsg);
+          emitPanelDocumentStatus(journeyId, pairIndex, { state: 'error', error: errMsg });
         }
+      });
+    } else {
+      emitPanelDocumentStatus(journeyId, pairIndex, {
+        state: 'error',
+        error: 'Ticket details unavailable for PDF export',
       });
     }
     // Non-blocking booking success visual capture -> Seller & upline portal gallery
@@ -1820,6 +1853,28 @@ ipcMain.handle('panels:launch-run', async (_e, opts) => {
     appLogin: Boolean(opts?.appLogin),
     uiEngine: opts?.uiEngine || null,
   });
+});
+
+ipcMain.handle('panels:open-pdf', async (_e, { pdfPath } = {}) => {
+  const target = String(pdfPath || '').trim();
+  if (!target || !fs.existsSync(target)) return { ok: false, error: 'PDF file not found' };
+  const err = await shell.openPath(target);
+  return err ? { ok: false, error: err } : { ok: true };
+});
+
+ipcMain.handle('panels:open-pdf-folder', (_e, { pdfPath } = {}) => {
+  const target = String(pdfPath || '').trim();
+  if (target && fs.existsSync(target)) {
+    shell.showItemInFolder(target);
+    return { ok: true };
+  }
+  const folder = require('./ticket-printer').getDesktopPrintFolder();
+  shell.openPath(folder);
+  return { ok: true };
+});
+
+ipcMain.handle('panels:print-pdf', async (_e, { pdfPath } = {}) => {
+  return require('./ticket-printer').printSavedPdf(pdfPath);
 });
 
 ipcMain.handle('panels:pt-fare-proceed', (_e, { sessionId, proceed } = {}) =>

@@ -489,3 +489,33 @@ select.input-field {
     padding: 16px;
   }
 }
+
+/* Scoped Colorful Admin / Dashboard UI (does not affect Login or other pages) */
+.dashboard-colorful {
+  background:
+    radial-gradient(55% 40% at 8% 6%, rgba(14, 165, 233, 0.28) 0%, transparent 60%),
+    radial-gradient(50% 38% at 92% 10%, rgba(236, 72, 153, 0.22) 0%, transparent 58%),
+    radial-gradient(45% 42% at 82% 86%, rgba(16, 185, 129, 0.2) 0%, transparent 60%),
+    radial-gradient(55% 38% at 18% 92%, rgba(139, 92, 246, 0.24) 0%, transparent 60%),
+    linear-gradient(155deg, #071026 0%, #0f1b3d 50%, #171038 100%);
+}
+.dashboard-colorful .dash-sidebar {
+  background: linear-gradient(180deg, rgba(15, 23, 56, 0.94) 0%, rgba(23, 18, 62, 0.96) 100%);
+  border-right: 1px solid rgba(56, 189, 248, 0.28);
+}
+.dashboard-colorful .dash-nav-btn.is-active {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.28) 0%, rgba(168, 85, 247, 0.26) 100%);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.2);
+}
+.dashboard-colorful .stat-tile {
+  background: linear-gradient(145deg, rgba(18, 32, 68, 0.9) 0%, rgba(26, 20, 62, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+.dashboard-colorful .glass-card {
+  border-color: rgba(96, 165, 250, 0.28);
+}
+.dashboard-colorful .data-table thead th {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.16), rgba(168, 85, 247, 0.16));
+  color: #e0f2fe;
+}

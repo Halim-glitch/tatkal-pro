@@ -8,6 +8,7 @@ import {
   KeyRound,
   LayoutDashboard,
   PackageCheck,
+  Palette,
   Search,
   Settings,
   ShieldAlert,
@@ -56,6 +57,7 @@ import { ResetChildPasswordModal } from '../components/ResetChildPasswordModal';
 import { LicenseManagementPanel } from '../components/LicenseManagementPanel';
 import { BookingSuccessGallery } from '../components/BookingSuccessGallery';
 import { DemoSuccessGenerator } from '../components/DemoSuccessGenerator';
+import { SuccessCardDesigner } from '../components/SuccessCardDesigner';
 import { OwnerBroadcastsPanel } from '../components/OwnerBroadcastsPanel';
 import { BlockUserModal } from '../components/BlockUserModal';
 import { BillingSettlementModal } from '../components/BillingSettlementModal';
@@ -313,7 +315,8 @@ export function OwnerDashboard() {
     { id: 'quotas', label: 'Quota Management', icon: <Sliders size={16} /> },
     { id: 'licenses', label: 'License Management', icon: <KeyRound size={16} /> },
     { id: 'gallery', label: 'Success Images', icon: <ImageIcon size={16} /> },
-    { id: 'demo-images', label: 'Demo Images', icon: <Sparkles size={16} /> },
+    { id: 'card-designer', label: 'Success Card Designer', icon: <Palette size={16} /> },
+    { id: 'demo-images', label: 'Demo Images (Legacy)', icon: <Sparkles size={16} /> },
     { id: 'broadcasts', label: 'Rates, Due & News', icon: <Bell size={16} /> },
     { id: 'releases', label: 'Release Management', icon: <PackageCheck size={16} /> },
     { id: 'audit', label: 'Audit Log', icon: <FileText size={16} /> },
@@ -995,6 +998,8 @@ export function OwnerDashboard() {
       {activeTab === 'gallery' && (
         <BookingSuccessGallery licenses={licenses} members={members} />
       )}
+
+      {activeTab === 'card-designer' && <SuccessCardDesigner />}
 
       {activeTab === 'demo-images' && (
         <DemoSuccessGenerator role="owner" />

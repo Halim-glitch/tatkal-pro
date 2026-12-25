@@ -50,4 +50,12 @@ contextBridge.exposeInMainWorld('panel', {
     ipcRenderer.on('panel:privacy-restore', handler);
     return () => ipcRenderer.removeListener('panel:privacy-restore', handler);
   },
+  onPanelDocumentStatus: (callback) => {
+    const handler = (_e, data) => callback(data);
+    ipcRenderer.on('panel:doc-status', handler);
+    return () => ipcRenderer.removeListener('panel:doc-status', handler);
+  },
+  openPdf: (pdfPath) => ipcRenderer.invoke('panels:open-pdf', { pdfPath }),
+  openPdfFolder: (pdfPath) => ipcRenderer.invoke('panels:open-pdf-folder', { pdfPath }),
+  printPdf: (pdfPath) => ipcRenderer.invoke('panels:print-pdf', { pdfPath }),
 });

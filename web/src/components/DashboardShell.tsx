@@ -77,7 +77,7 @@ export function DashboardShell({
   };
 
   return (
-    <div className="cyber-shell">
+    <div className="cyber-shell dashboard-colorful">
       <div className="cyber-grid-overlay" />
       <div className="dash-layout">
         <aside className="dash-sidebar">

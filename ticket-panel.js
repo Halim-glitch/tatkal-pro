@@ -115,15 +115,87 @@ function setRunning(on) {
   }
 }
 
+const SUCCESS_THEME_IDS = [
+  'electric-blue',
+  'midnight-gold',
+  'rose-pink',
+  'fresh-green',
+  'neon-violet',
+  'sunset-orange',
+  'ocean-teal',
+  'soft-lavender',
+  'sky-blue',
+  'mint-aqua',
+];
+let successThemeSeqIdx = 0;
+let lastSavedPdfPath = '';
+
+function pickSuccessTheme(mode = 'sequential', fixedId = 'electric-blue') {
+  if (mode === 'fixed' && SUCCESS_THEME_IDS.includes(fixedId)) return fixedId;
+  if (mode === 'random') {
+    return SUCCESS_THEME_IDS[Math.floor(Math.random() * SUCCESS_THEME_IDS.length)];
+  }
+  const theme = SUCCESS_THEME_IDS[successThemeSeqIdx % SUCCESS_THEME_IDS.length];
+  successThemeSeqIdx += 1;
+  return theme;
+}
+
+function setDocumentBar(state, payload = {}) {
+  const bar = document.getElementById('docBar');
+  const msg = document.getElementById('docMsg');
+  const openBtn = document.getElementById('docOpenBtn');
+  const folderBtn = document.getElementById('docFolderBtn');
+  const printBtn = document.getElementById('docPrintBtn');
+  if (!bar || !msg) return;
+  if (!state || state === 'clear') {
+    lastSavedPdfPath = '';
+    bar.classList.remove('is-visible', 'is-err');
+    msg.textContent = '';
+    openBtn?.classList.add('hidden');
+    folderBtn?.classList.add('hidden');
+    printBtn?.classList.add('hidden');
+    return;
+  }
+  bar.classList.add('is-visible');
+  if (state === 'saving') {
+    bar.classList.remove('is-err');
+    msg.textContent = 'Saving PDF…';
+    openBtn?.classList.add('hidden');
+    folderBtn?.classList.add('hidden');
+    printBtn?.classList.add('hidden');
+  } else if (state === 'saved') {
+    lastSavedPdfPath = String(payload.path || '');
+    bar.classList.remove('is-err');
+    msg.textContent = `PDF saved: ${lastSavedPdfPath}`;
+    msg.title = lastSavedPdfPath;
+    openBtn?.classList.remove('hidden');
+    folderBtn?.classList.remove('hidden');
+    printBtn?.classList.remove('hidden');
+  } else {
+    bar.classList.add('is-err');
+    msg.textContent = `PDF/Print: ${payload.error || 'Failed'}`;
+    openBtn?.classList.add('hidden');
+    folderBtn?.classList.remove('hidden');
+    printBtn?.classList.add('hidden');
+  }
+}
+
 function markSuccessUi() {
   freezeRunClock();
   running = false;
   document.body.classList.remove('is-running');
-  document.body.classList.add('is-success');
+  if (!document.body.classList.contains('is-success')) {
+    document.body.dataset.successTheme = pickSuccessTheme('sequential', 'electric-blue');
+    document.body.classList.add('is-success');
+  }
+  // Auto-hide full User ID immediately on confirmed success (never leave in DOM/title/aria-label)
+  hideUserIdOnSuccess('✕ ID hidden');
 }
 
 function clearSuccessUi() {
   document.body.classList.remove('is-success');
+  delete document.body.dataset.successTheme;
+  setDocumentBar('clear');
   restoreCredIdLabel();
   const statusBar = document.getElementById('statusBar');
   if (statusBar) {
@@ -255,7 +327,7 @@ function renderSuccessStatus(text) {
     (pnrMasked ? `<span class="status-pnr">PNR ${escapeHtml(pnrMasked)}</span>` : '');
 }
 
-function maskCredIdLabel() {
+function hideUserIdOnSuccess(label = '✕ ID hidden') {
   const sel = document.getElementById('credSelect');
   if (!sel || sel.selectedIndex < 0) return;
   const opt = sel.options[sel.selectedIndex];
@@ -263,12 +335,14 @@ function maskCredIdLabel() {
   if (!credLabelBackup) {
     credLabelBackup = { index: sel.selectedIndex, text: opt.textContent };
   }
-  const raw = String(credLabelBackup.text || '');
-  if (raw.length <= 2) {
-    opt.textContent = 'XX';
-  } else {
-    opt.textContent = raw.slice(0, 2) + 'X'.repeat(Math.max(4, raw.length - 2));
-  }
+  opt.textContent = label;
+  opt.removeAttribute('title');
+  sel.removeAttribute('title');
+  sel.setAttribute('aria-label', 'IRCTC ID hidden');
+}
+
+function maskCredIdLabel() {
+  hideUserIdOnSuccess('✕ ID hidden');
 }
 
 function restoreCredIdLabel() {
@@ -765,6 +839,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   window.panel.onPanelQr(() => {});
   window.panel.onPanelQrHide(() => {});
+  if (typeof window.panel.onPanelDocumentStatus === 'function') {
+    window.panel.onPanelDocumentStatus((data) => {
+      if (data?.state) setDocumentBar(data.state, data);
+    });
+  }
+  document.getElementById('docOpenBtn')?.addEventListener('click', () => {
+    if (lastSavedPdfPath && typeof window.panel.openPdf === 'function') {
+      void window.panel.openPdf(lastSavedPdfPath);
+    }
+  });
+  document.getElementById('docFolderBtn')?.addEventListener('click', () => {
+    if (typeof window.panel.openPdfFolder === 'function') {
+      void window.panel.openPdfFolder(lastSavedPdfPath);
+    }
+  });
+  document.getElementById('docPrintBtn')?.addEventListener('click', async () => {
+    if (!lastSavedPdfPath || typeof window.panel.printPdf !== 'function') return;
+    const msg = document.getElementById('docMsg');
+    if (msg) msg.textContent = 'Opening printer…';
+    const res = await window.panel.printPdf(lastSavedPdfPath);
+    if (res?.ok) {
+      if (msg) msg.textContent = `Printed: ${lastSavedPdfPath}`;
+    } else {
+      setDocumentBar('error', { error: res?.error || 'Print failed — click Open PDF to retry' });
+    }
+  });
   if (typeof window.panel.onPrivacyMask === 'function') {
     window.panel.onPrivacyMask(() => {
       // Screenshot prep: clock −7s (STAR), then mask ID
