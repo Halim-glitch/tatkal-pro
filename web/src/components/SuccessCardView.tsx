@@ -3,144 +3,122 @@ import type { SuccessCardSettings, SuccessCardThemeId } from '../lib/types';
 export interface SuccessThemePreset {
   id: SuccessCardThemeId;
   name: string;
-  headerBg: string;
-  headerText: string;
+  outerBg: string;
   borderColor: string;
-  cardBg: string;
+  swooshColor: string;
+  headerBg: string;
   successStripBg: string;
   footerBg: string;
-  footerAccent: string;
-  waveColor: string;
 }
 
 export const SUCCESS_THEME_PRESETS: SuccessThemePreset[] = [
   {
     id: 'electric-blue',
     name: 'Electric Blue',
-    headerBg: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
-    headerText: '#ffffff',
-    borderColor: '#0ea5e9',
-    cardBg: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)',
+    outerBg: 'linear-gradient(145deg, #0ea5e9 0%, #38bdf8 45%, #0284c7 100%)',
+    borderColor: '#38bdf8',
+    swooshColor: 'rgba(255, 255, 255, 0.25)',
+    headerBg: '#ffffff',
     successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #0369a1 0%, #0284c7 100%)',
-    footerAccent: '#0ea5e9',
-    waveColor: 'rgba(14, 165, 233, 0.18)',
+    footerBg: 'linear-gradient(90deg, #0284c7 0%, #0ea5e9 100%)',
   },
   {
     id: 'midnight-gold',
     name: 'Midnight Gold',
-    headerBg: 'linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #b45309 100%)',
-    headerText: '#fef3c7',
+    outerBg: 'linear-gradient(145deg, #0f172a 0%, #1e293b 60%, #b45309 100%)',
     borderColor: '#f59e0b',
-    cardBg: 'linear-gradient(180deg, #0f172a 0%, #1e293b 100%)',
-    successStripBg: 'linear-gradient(90deg, #15803d 0%, #16a34a 100%)',
-    footerBg: 'linear-gradient(135deg, #1e293b 0%, #b45309 100%)',
-    footerAccent: '#fbbf24',
-    waveColor: 'rgba(245, 158, 11, 0.18)',
+    swooshColor: 'rgba(251, 191, 36, 0.25)',
+    headerBg: '#fefce8',
+    successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
+    footerBg: 'linear-gradient(90deg, #0f172a 0%, #b45309 100%)',
   },
   {
     id: 'rose-pink',
     name: 'Rose Pink',
-    headerBg: 'linear-gradient(135deg, #db2777 0%, #f472b6 100%)',
-    headerText: '#ffffff',
-    borderColor: '#ec4899',
-    cardBg: 'linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%)',
+    outerBg: 'linear-gradient(145deg, #ec4899 0%, #f472b6 50%, #db2777 100%)',
+    borderColor: '#f472b6',
+    swooshColor: 'rgba(255, 255, 255, 0.28)',
+    headerBg: '#ffffff',
     successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #be185d 0%, #ec4899 100%)',
-    footerAccent: '#f472b6',
-    waveColor: 'rgba(236, 72, 153, 0.18)',
+    footerBg: 'linear-gradient(90deg, #db2777 0%, #ec4899 100%)',
   },
   {
     id: 'fresh-green',
     name: 'Fresh Green',
-    headerBg: 'linear-gradient(135deg, #16a34a 0%, #84cc16 100%)',
-    headerText: '#ffffff',
-    borderColor: '#22c55e',
-    cardBg: 'linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%)',
-    successStripBg: 'linear-gradient(90deg, #15803d 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #15803d 0%, #16a34a 100%)',
-    footerAccent: '#22c55e',
-    waveColor: 'rgba(34, 197, 94, 0.18)',
+    outerBg: 'linear-gradient(145deg, #16a34a 0%, #84cc16 50%, #15803d 100%)',
+    borderColor: '#4ade80',
+    swooshColor: 'rgba(255, 255, 255, 0.25)',
+    headerBg: '#ffffff',
+    successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
+    footerBg: 'linear-gradient(90deg, #15803d 0%, #16a34a 100%)',
   },
   {
     id: 'neon-violet',
     name: 'Neon Violet',
-    headerBg: 'linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)',
-    headerText: '#ffffff',
-    borderColor: '#8b5cf6',
-    cardBg: 'linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%)',
+    outerBg: 'linear-gradient(145deg, #4c1d95 0%, #7c3aed 50%, #6d28d9 100%)',
+    borderColor: '#a78bfa',
+    swooshColor: 'rgba(255, 255, 255, 0.24)',
+    headerBg: '#ffffff',
     successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%)',
-    footerAccent: '#8b5cf6',
-    waveColor: 'rgba(139, 92, 246, 0.18)',
+    footerBg: 'linear-gradient(90deg, #4c1d95 0%, #6d28d9 100%)',
   },
   {
     id: 'sunset-orange',
     name: 'Sunset Orange',
-    headerBg: 'linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)',
-    headerText: '#ffffff',
-    borderColor: '#f97316',
-    cardBg: 'linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%)',
+    outerBg: 'linear-gradient(145deg, #ea580c 0%, #f59e0b 52%, #d97706 100%)',
+    borderColor: '#fb923c',
+    swooshColor: 'rgba(255, 255, 255, 0.25)',
+    headerBg: '#ffffff',
     successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #c2410c 0%, #f97316 100%)',
-    footerAccent: '#fb923c',
-    waveColor: 'rgba(249, 115, 22, 0.18)',
+    footerBg: 'linear-gradient(90deg, #c2410c 0%, #ea580c 100%)',
   },
   {
     id: 'ocean-teal',
     name: 'Ocean Teal',
-    headerBg: 'linear-gradient(135deg, #0f766e 0%, #06b6d4 100%)',
-    headerText: '#ffffff',
-    borderColor: '#14b8a6',
-    cardBg: 'linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%)',
-    successStripBg: 'linear-gradient(90deg, #15803d 0%, #10b981 100%)',
-    footerBg: 'linear-gradient(135deg, #115e59 0%, #0d9488 100%)',
-    footerAccent: '#14b8a6',
-    waveColor: 'rgba(20, 184, 166, 0.18)',
+    outerBg: 'linear-gradient(145deg, #0f766e 0%, #06b6d4 52%, #0e7490 100%)',
+    borderColor: '#2dd4bf',
+    swooshColor: 'rgba(255, 255, 255, 0.24)',
+    headerBg: '#ffffff',
+    successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
+    footerBg: 'linear-gradient(90deg, #0f766e 0%, #0891b2 100%)',
   },
   {
     id: 'soft-lavender',
     name: 'Soft Lavender',
-    headerBg: 'linear-gradient(135deg, #9333ea 0%, #c084fc 100%)',
-    headerText: '#ffffff',
-    borderColor: '#a855f7',
-    cardBg: 'linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%)',
+    outerBg: 'linear-gradient(145deg, #9333ea 0%, #c084fc 52%, #a855f7 100%)',
+    borderColor: '#c084fc',
+    swooshColor: 'rgba(255, 255, 255, 0.26)',
+    headerBg: '#ffffff',
     successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #7e22ce 0%, #a855f7 100%)',
-    footerAccent: '#c084fc',
-    waveColor: 'rgba(168, 85, 247, 0.18)',
+    footerBg: 'linear-gradient(90deg, #7e22ce 0%, #a855f7 100%)',
   },
   {
     id: 'sky-blue',
     name: 'Sky Blue',
-    headerBg: 'linear-gradient(135deg, #2563eb 0%, #60a5fa 100%)',
-    headerText: '#ffffff',
-    borderColor: '#3b82f6',
-    cardBg: 'linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%)',
+    outerBg: 'linear-gradient(145deg, #2563eb 0%, #60a5fa 52%, #0284c7 100%)',
+    borderColor: '#60a5fa',
+    swooshColor: 'rgba(255, 255, 255, 0.26)',
+    headerBg: '#ffffff',
     successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%)',
-    footerAccent: '#60a5fa',
-    waveColor: 'rgba(59, 130, 246, 0.18)',
+    footerBg: 'linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%)',
   },
   {
     id: 'mint-aqua',
     name: 'Mint Aqua',
-    headerBg: 'linear-gradient(135deg, #059669 0%, #2dd4bf 100%)',
-    headerText: '#ffffff',
-    borderColor: '#10b981',
-    cardBg: 'linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%)',
-    successStripBg: 'linear-gradient(90deg, #15803d 0%, #22c55e 100%)',
-    footerBg: 'linear-gradient(135deg, #047857 0%, #10b981 100%)',
-    footerAccent: '#2dd4bf',
-    waveColor: 'rgba(16, 185, 129, 0.18)',
+    outerBg: 'linear-gradient(145deg, #059669 0%, #2dd4bf 52%, #10b981 100%)',
+    borderColor: '#34d399',
+    swooshColor: 'rgba(255, 255, 255, 0.25)',
+    headerBg: '#ffffff',
+    successStripBg: 'linear-gradient(90deg, #16a34a 0%, #22c55e 100%)',
+    footerBg: 'linear-gradient(90deg, #047857 0%, #0d9488 100%)',
   },
 ];
 
 export const DEFAULT_SUCCESS_CARD_SETTINGS: SuccessCardSettings = {
   themeMode: 'sequential',
   fixedThemeId: 'electric-blue',
-  cardWidth: 370,
-  padding: 8,
+  cardWidth: 360,
+  padding: 7,
   fontSize: 12,
   borderRadius: 14,
   shadowStrength: 18,
@@ -196,22 +174,11 @@ interface SuccessCardViewProps {
   onClose?: () => void;
 }
 
-/**
- * Compact, wide, low-height 10-theme TATKAL PRO Success Card.
- * - Never embeds full User ID in DOM/title/aria-label once confirmed success hides it.
- * - Hides missing fields instead of showing fake values.
- */
 export function SuccessCardView({ data, themeId, settings, onClose }: SuccessCardViewProps) {
   const preset = getSuccessThemePreset(themeId);
-  const headerStyle = settings.headerBg.trim() || preset.headerBg;
+  const headerPillBg = settings.headerBg.trim() || preset.headerBg;
   const stripStyle = settings.successStripBg.trim() || preset.successStripBg;
   const footerStyle = settings.footerBg.trim() || preset.footerBg;
-
-  const isMidnight = themeId === 'midnight-gold';
-  const rowBg = isMidnight ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.94)';
-  const rowText = isMidnight ? '#f8fafc' : '#0f172a';
-  const rowMuted = isMidnight ? '#cbd5e1' : '#475569';
-  const rowBorder = isMidnight ? 'rgba(245, 158, 11, 0.35)' : 'rgba(15, 23, 42, 0.1)';
 
   const pnrText = data.pnr ? maskPnrValue(data.pnr, settings.maskPnr) : '';
   const showUserBlock =
@@ -230,8 +197,6 @@ export function SuccessCardView({ data, themeId, settings, onClose }: SuccessCar
     .filter(Boolean)
     .join(' ');
 
-  const plainTags = [data.ipLabel, data.quota, data.engineLabel].filter(Boolean);
-
   return (
     <div
       style={{
@@ -239,74 +204,129 @@ export function SuccessCardView({ data, themeId, settings, onClose }: SuccessCar
         maxWidth: settings.cardWidth,
         borderRadius: settings.borderRadius,
         border: `2px solid ${preset.borderColor}`,
-        background: preset.cardBg,
+        background: preset.outerBg,
         padding: settings.padding,
+        paddingTop: settings.padding + 10,
         fontSize: settings.fontSize,
-        boxShadow: `0 10px ${Math.max(8, settings.shadowStrength)}px rgba(2, 6, 23, 0.24)`,
+        boxShadow: `0 10px ${Math.max(8, settings.shadowStrength)}px rgba(2, 6, 23, 0.28)`,
         position: 'relative',
         overflow: 'hidden',
         transition: settings.animationEnabled ? 'transform 180ms ease, opacity 180ms ease' : 'none',
-        color: rowText,
+        color: '#0f172a',
       }}
     >
-      {/* Subtle decorative corner glow behind card chrome (never behind text) */}
+      {/* Top decorative swoosh (strictly behind card rows, never behind text) */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
-          inset: 0,
-          background: `radial-gradient(circle at 88% 8%, ${preset.waveColor}, transparent 42%)`,
+          top: -18,
+          left: -20,
+          right: -20,
+          height: 54,
+          background: `radial-gradient(ellipse at 30% 40%, ${preset.swooshColor}, transparent 68%)`,
+          transform: 'rotate(-4deg)',
           pointerEvents: 'none',
         }}
       />
 
-      <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 5 }}>
-        {/* 1. Compact Header */}
+      {/* Gold Crown centered at top */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'relative',
+          display: 'flex',
+          justifyContent: 'center',
+          marginBottom: -10,
+          marginTop: -8,
+          zIndex: 3,
+        }}
+      >
+        <svg width="28" height="18" viewBox="0 0 28 18" fill="none">
+          <path
+            d="M3 15L1 4L8 9L14 2L20 9L27 4L25 15H3Z"
+            fill="url(#crownGrad)"
+            stroke="#b45309"
+            strokeWidth="1.2"
+          />
+          <defs>
+            <linearGradient id="crownGrad" x1="1" y1="2" x2="27" y2="15" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#fde047" />
+              <stop offset="1" stopColor="#f59e0b" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', gap: 5 }}>
+        {/* 1. White Header Pill: Train Icon + BDTS_LAU | TATKAL PRO | PAIR 1 */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 8,
+            gap: 6,
             padding: '5px 8px',
-            borderRadius: Math.max(6, settings.borderRadius - 4),
-            background: headerStyle,
-            color: preset.headerText,
+            borderRadius: Math.max(6, settings.borderRadius - 5),
+            background: headerPillBg,
+            color: '#0f172a',
+            boxShadow: '0 2px 6px rgba(15, 23, 42, 0.12)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-            <span style={{ fontWeight: 900, letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5, minWidth: 0 }}>
+            <span
+              style={{
+                width: 17,
+                height: 17,
+                borderRadius: 4,
+                background: '#0284c7',
+                color: '#fff',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 10,
+                fontWeight: 900,
+                flexShrink: 0,
+              }}
+            >
+              🚆
+            </span>
+            <span style={{ fontWeight: 900, fontSize: settings.fontSize, letterSpacing: '0.01em', whiteSpace: 'nowrap' }}>
               {data.routeCode}
             </span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontWeight: 900, letterSpacing: '0.04em' }}>
-            <span aria-hidden="true" style={{ color: '#fbbf24' }}>👑</span>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontWeight: 900, fontSize: settings.fontSize + 1, letterSpacing: '0.03em' }}>
             <span>TATKAL PRO</span>
             {data.isDemo && (
               <span
                 style={{
-                  fontSize: 9,
+                  fontSize: 8.5,
                   fontWeight: 900,
-                  padding: '1px 5px',
+                  padding: '1px 4px',
                   borderRadius: 4,
                   background: '#fef08a',
                   color: '#0f172a',
+                  border: '1px solid #f59e0b',
                 }}
               >
                 DEMO
               </span>
             )}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             {data.pairLabel && (
               <span
                 style={{
                   fontSize: Math.max(10, settings.fontSize - 1),
                   fontWeight: 800,
-                  padding: '1px 7px',
-                  borderRadius: 6,
-                  background: 'rgba(255,255,255,0.2)',
-                  border: '1px solid rgba(255,255,255,0.4)',
+                  padding: '1px 6px',
+                  borderRadius: 5,
+                  border: '1.5px solid #334155',
+                  color: '#0f172a',
+                  background: '#f8fafc',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {data.pairLabel}
@@ -319,10 +339,10 @@ export function SuccessCardView({ data, themeId, settings, onClose }: SuccessCar
                 aria-label="Close notification"
                 style={{
                   border: 'none',
-                  background: 'rgba(239, 68, 68, 0.9)',
+                  background: '#ef4444',
                   color: '#fff',
-                  width: 18,
-                  height: 18,
+                  width: 17,
+                  height: 17,
                   borderRadius: 999,
                   fontSize: 11,
                   fontWeight: 900,
@@ -336,122 +356,191 @@ export function SuccessCardView({ data, themeId, settings, onClose }: SuccessCar
           </div>
         </div>
 
-        {/* 2. Thin Green Success Strip + Masked PNR */}
+        {/* 2. Solid Green Success Strip + White Check Circle + Masked PNR */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 8,
-            padding: '4px 9px',
+            padding: '5px 9px',
             borderRadius: Math.max(6, settings.borderRadius - 5),
             background: stripStyle,
             color: '#ffffff',
             fontWeight: 800,
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28)',
           }}
         >
-          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            ✓ Success By TATKAL PRO
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span
+              style={{
+                width: 16,
+                height: 16,
+                borderRadius: 999,
+                background: '#ffffff',
+                color: '#16a34a',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 11,
+                fontWeight: 900,
+                flexShrink: 0,
+              }}
+            >
+              ✓
+            </span>
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>Success By TATKAL PRO</span>
           </span>
           {pnrText && (
-            <span style={{ fontFamily: 'monospace', fontWeight: 900, whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: settings.fontSize - 0.5, whiteSpace: 'nowrap' }}>
               PNR {pnrText}
             </span>
           )}
         </div>
 
-        {/* 3. Compact Train / Route Row */}
+        {/* 3. White Route Summary Row */}
         {settings.showRouteRow && routeSummary && (
           <div
             style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 7,
               padding: '4px 9px',
               borderRadius: Math.max(6, settings.borderRadius - 6),
-              background: rowBg,
-              border: `1px solid ${rowBorder}`,
+              background: '#ffffff',
+              color: '#0f172a',
               fontWeight: 800,
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
             }}
           >
-            {routeSummary}
+            <span style={{ color: '#1d4ed8', fontSize: settings.fontSize + 1 }}>🚆</span>
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{routeSummary}</span>
           </div>
         )}
 
-        {/* 4. Compact User ID (Auto-Hidden on Confirmed Success) & Payment Block */}
+        {/* 4. White Split Row: User ID (Auto-Hidden) | Payment Method */}
         {settings.showPaymentRow && (showUserBlock || data.paymentLabel) && (
-          <div style={{ display: 'grid', gridTemplateColumns: showUserBlock && data.paymentLabel ? '1fr 1fr' : '1fr', gap: 5 }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: showUserBlock && data.paymentLabel ? '1fr 1fr' : '1fr',
+              borderRadius: Math.max(6, settings.borderRadius - 6),
+              background: '#ffffff',
+              color: '#0f172a',
+              overflow: 'hidden',
+            }}
+          >
             {showUserBlock && (
               <div
                 style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
                   padding: '4px 8px',
-                  borderRadius: Math.max(6, settings.borderRadius - 6),
-                  background: rowBg,
-                  border: `1px solid ${rowBorder}`,
                   fontWeight: 700,
-                  color: data.isConfirmedSuccess && settings.autoHideUserId ? '#dc2626' : rowText,
+                  color: data.isConfirmedSuccess && settings.autoHideUserId ? '#dc2626' : '#0f172a',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                 }}
               >
-                {displayedUserText}
+                <span style={{ color: '#0284c7' }}>👤</span>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{displayedUserText}</span>
               </div>
             )}
             {data.paymentLabel && (
               <div
                 style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
                   padding: '4px 8px',
-                  borderRadius: Math.max(6, settings.borderRadius - 6),
-                  background: rowBg,
-                  border: `1px solid ${rowBorder}`,
                   fontWeight: 800,
+                  borderLeft: showUserBlock ? '1px solid #cbd5e1' : 'none',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                 }}
               >
-                {data.paymentLabel}
+                <span style={{ color: '#7e22ce' }}>📄</span>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{data.paymentLabel}</span>
               </div>
             )}
           </div>
         )}
 
-        {/* 5. Plain Labels Row with Separators (No Circles / No Pills) */}
-        {settings.showTagsRow && plainTags.length > 0 && (
+        {/* 5. White 3-Column Strip: Home IP | PT | API (plain labels with separators) */}
+        {settings.showTagsRow && (data.ipLabel || data.quota || data.engineLabel) && (
           <div
             style={{
-              padding: '2px 6px',
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr 1fr',
+              borderRadius: Math.max(6, settings.borderRadius - 6),
+              background: '#ffffff',
+              color: '#0f172a',
+              fontWeight: 800,
               fontSize: Math.max(10, settings.fontSize - 1),
-              fontWeight: 700,
-              color: rowMuted,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
             }}
           >
-            {plainTags.join('  •  ')}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, padding: '3px 6px' }}>
+              <span style={{ color: '#0284c7' }}>🏠</span>
+              <span>{data.ipLabel || 'Home IP'}</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, padding: '3px 6px', borderLeft: '1px solid #cbd5e1' }}>
+              <span style={{ color: '#4f46e5' }}>🚆</span>
+              <span>{data.quota || 'PT'}</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, padding: '3px 6px', borderLeft: '1px solid #cbd5e1' }}>
+              <span style={{ color: '#16a34a' }}>☁</span>
+              <span>{data.engineLabel || 'API'}</span>
+            </div>
           </div>
         )}
 
-        {/* 6. Compact Footer: Booked Time & Availability */}
+        {/* 6. Theme-Colored Split Footer: Clock + BOOKED TIME | Signal + AVL */}
         {settings.showFooterRow && (data.bookedTime || data.availabilityText) && (
           <div
             style={{
-              display: 'flex',
+              display: 'grid',
+              gridTemplateColumns: '1fr 1.1fr',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 8,
-              padding: '5px 9px',
               borderRadius: Math.max(6, settings.borderRadius - 5),
               background: footerStyle,
               color: '#ffffff',
-              fontWeight: 800,
-              fontFamily: 'monospace',
+              overflow: 'hidden',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22)',
             }}
           >
-            <span>{data.bookedTime ? `${data.bookedTime} BOOKED` : ''}</span>
-            <span>{data.availabilityText || ''}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 9px' }}>
+              <span style={{ fontSize: settings.fontSize + 3, lineHeight: 1 }}>🕒</span>
+              <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+                <span style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: settings.fontSize + 2 }}>
+                  {data.bookedTime || ''}
+                </span>
+                <span style={{ fontSize: 8, fontWeight: 800, letterSpacing: '0.06em', opacity: 0.9 }}>
+                  BOOKED TIME
+                </span>
+              </div>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 6,
+                padding: '6px 9px',
+                borderLeft: '1px solid rgba(255,255,255,0.32)',
+                fontFamily: 'monospace',
+                fontWeight: 900,
+                fontSize: settings.fontSize + 1,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <span aria-hidden="true">📶</span>
+              <span>{data.availabilityText || ''}</span>
+            </div>
           </div>
         )}
       </div>
