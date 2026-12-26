@@ -117,6 +117,34 @@ export function OwnerDashboard() {
   const [updateSetupUrl, setUpdateSetupUrl] = useState('');
   const [savingInstallerLinks, setSavingInstallerLinks] = useState(false);
 
+  // UI-only License Key Display Format builder (localStorage only; never alters backend validation)
+  const [uiKeyFormat, setUiKeyFormat] = useState<{
+    preset: 'XXXX-XXXX-XXXX-XXXX' | 'TATKAL-XXXX-XXXX-XXXX' | 'PREFIX-****-XXXX' | 'XXXX:XXXX:XXXX:XXXX';
+    prefix: string;
+    separator: '-' | ' ' | ':';
+    groupSize: number;
+    uppercase: boolean;
+    masked: boolean;
+    revealPreview: boolean;
+  }>(() => {
+    try {
+      const raw = localStorage.getItem('tatkal_ui_key_format_v1');
+      if (raw) return { revealPreview: false, ...JSON.parse(raw) };
+    } catch {
+      // ignore storage errors
+    }
+    return {
+      preset: 'TATKAL-XXXX-XXXX-XXXX',
+      prefix: 'TATKAL',
+      separator: '-',
+      groupSize: 4,
+      uppercase: true,
+      masked: false,
+      revealPreview: false,
+    };
+  });
+  const [uiKeyFormatSavedMsg, setUiKeyFormatSavedMsg] = useState<string | null>(null);
+
   const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -666,6 +694,7 @@ export function OwnerDashboard() {
                   setSelectedUserIds(new Set());
                 }}
               >
+                <span className="pill pill-role-admin" style={{ padding: '2px 7px', fontSize: 10.5 }}>ADMIN</span>
                 Admins ({adminsList.length})
               </button>
               <button
@@ -677,6 +706,7 @@ export function OwnerDashboard() {
                   setSelectedUserIds(new Set());
                 }}
               >
+                <span className="pill pill-role-master" style={{ padding: '2px 7px', fontSize: 10.5 }}>MASTER</span>
                 Masters ({mastersList.length})
               </button>
               <button
@@ -688,6 +718,7 @@ export function OwnerDashboard() {
                   setSelectedUserIds(new Set());
                 }}
               >
+                <span className="pill pill-role-super_seller" style={{ padding: '2px 7px', fontSize: 10.5 }}>SUPER</span>
                 Super Sellers ({superSellersList.length})
               </button>
               <button
@@ -699,6 +730,7 @@ export function OwnerDashboard() {
                   setSelectedUserIds(new Set());
                 }}
               >
+                <span className="pill pill-role-seller" style={{ padding: '2px 7px', fontSize: 10.5 }}>SELLER</span>
                 Sellers ({sellersList.length})
               </button>
               <button
@@ -1217,6 +1249,197 @@ export function OwnerDashboard() {
                 <button type="submit" className="btn btn-primary">Save Settings</button>
               </div>
             </form>
+          </section>
+
+          <section className="glass-card" style={{ padding: 18 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+              <div>
+                <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <Palette size={17} style={{ color: 'var(--purple)' }} />
+                  License Key Display Format (UI Preview Only)
+                </h2>
+                <p style={{ margin: '4px 0 0', fontSize: 12.5, color: 'var(--text-secondary)' }}>
+                  Customize how license keys are formatted and previewed in the UI. Saved locally in your browser without altering backend validation or hashing.
+                </p>
+              </div>
+              <span className="pill pill-role-owner">UI DISPLAY PREFERENCE</span>
+            </div>
+
+            {(() => {
+              const sampleRaw = '8f4a92c1b7e04d3a9c21f08b';
+              const g = Math.max(3, Math.min(8, Number(uiKeyFormat.groupSize) || 4));
+              const chunks = sampleRaw.match(new RegExp(`.{1,${g}}`, 'g')) ?? [sampleRaw];
+              const shaped = chunks.slice(0, 4).map((chunk, idx) => {
+                const c = uiKeyFormat.uppercase ? chunk.toUpperCase() : chunk.toLowerCase();
+                if (uiKeyFormat.masked && !uiKeyFormat.revealPreview && idx > 0 && idx < 3) {
+                  return '*'.repeat(c.length);
+                }
+                return c;
+              });
+              const sep = uiKeyFormat.separator;
+              const prefixText = (uiKeyFormat.prefix || '').trim();
+              const formattedPreview =
+                uiKeyFormat.preset === 'PREFIX-****-XXXX'
+                  ? `${uiKeyFormat.uppercase ? (prefixText || 'TATKAL').toUpperCase() : (prefixText || 'tatkal').toLowerCase()}${sep}${uiKeyFormat.masked && !uiKeyFormat.revealPreview ? '****' : shaped[0]}${sep}${shaped[1]}${sep}${shaped[2]}`
+                  : uiKeyFormat.preset === 'TATKAL-XXXX-XXXX-XXXX'
+                    ? `${uiKeyFormat.uppercase ? (prefixText || 'TATKAL').toUpperCase() : (prefixText || 'tatkal').toLowerCase()}${sep}${shaped.slice(0, 3).join(sep)}`
+                    : shaped.join(sep);
+
+              return (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+                    <div>
+                      <label style={{ display: 'block', fontSize: 12, color: 'var(--text-secondary)', marginBottom: 5 }}>
+                        Preset Pattern
+                      </label>
+                      <select
+                        className="input-field"
+                        value={uiKeyFormat.preset}
+                        onChange={(e) => {
+                          const preset = e.target.value as typeof uiKeyFormat.preset;
+                          setUiKeyFormat((prev) => ({
+                            ...prev,
+                            preset,
+                            separator: preset === 'XXXX:XXXX:XXXX:XXXX' ? ':' : prev.separator === ':' ? '-' : prev.separator,
+                          }));
+                          setUiKeyFormatSavedMsg(null);
+                        }}
+                      >
+                        <option value="XXXX-XXXX-XXXX-XXXX">XXXX-XXXX-XXXX-XXXX</option>
+                        <option value="TATKAL-XXXX-XXXX-XXXX">TATKAL-XXXX-XXXX-XXXX</option>
+                        <option value="PREFIX-****-XXXX">PREFIX-****-XXXX</option>
+                        <option value="XXXX:XXXX:XXXX:XXXX">XXXX:XXXX:XXXX:XXXX</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: 12, color: 'var(--text-secondary)', marginBottom: 5 }}>
+                        Custom Prefix
+                      </label>
+                      <input
+                        className="input-field mono"
+                        maxLength={12}
+                        value={uiKeyFormat.prefix}
+                        onChange={(e) => {
+                          setUiKeyFormat((prev) => ({ ...prev, prefix: e.target.value }));
+                          setUiKeyFormatSavedMsg(null);
+                        }}
+                        placeholder="TATKAL"
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: 12, color: 'var(--text-secondary)', marginBottom: 5 }}>
+                        Separator
+                      </label>
+                      <select
+                        className="input-field"
+                        value={uiKeyFormat.separator}
+                        onChange={(e) => {
+                          setUiKeyFormat((prev) => ({ ...prev, separator: e.target.value as '-' | ' ' | ':' }));
+                          setUiKeyFormatSavedMsg(null);
+                        }}
+                      >
+                        <option value="-">Hyphen (-)</option>
+                        <option value=" ">Space ( )</option>
+                        <option value=":">Colon (:)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: 12, color: 'var(--text-secondary)', marginBottom: 5 }}>
+                        Block Size
+                      </label>
+                      <select
+                        className="input-field"
+                        value={uiKeyFormat.groupSize}
+                        onChange={(e) => {
+                          setUiKeyFormat((prev) => ({ ...prev, groupSize: Number(e.target.value) || 4 }));
+                          setUiKeyFormatSavedMsg(null);
+                        }}
+                      >
+                        <option value={4}>4 chars</option>
+                        <option value={6}>6 chars</option>
+                        <option value={8}>8 chars</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
+                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+                      <input
+                        type="checkbox"
+                        checked={uiKeyFormat.uppercase}
+                        onChange={(e) => {
+                          setUiKeyFormat((prev) => ({ ...prev, uppercase: e.target.checked }));
+                          setUiKeyFormatSavedMsg(null);
+                        }}
+                      />
+                      Uppercase characters
+                    </label>
+                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+                      <input
+                        type="checkbox"
+                        checked={uiKeyFormat.masked}
+                        onChange={(e) => {
+                          setUiKeyFormat((prev) => ({ ...prev, masked: e.target.checked }));
+                          setUiKeyFormatSavedMsg(null);
+                        }}
+                      />
+                      Mask middle blocks in preview
+                    </label>
+                    {uiKeyFormat.masked && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setUiKeyFormat((prev) => ({ ...prev, revealPreview: !prev.revealPreview }))}
+                      >
+                        {uiKeyFormat.revealPreview ? 'Hide Preview' : 'Reveal Preview'}
+                      </button>
+                    )}
+                  </div>
+
+                  <div
+                    className="glass-card-3d"
+                    style={{
+                      padding: '14px 16px',
+                      borderRadius: 14,
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 12,
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                        Live Formatted Preview
+                      </div>
+                      <div className="mono" style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-primary)', marginTop: 4, letterSpacing: '0.04em' }}>
+                        {formattedPreview}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => {
+                        try {
+                          localStorage.setItem('tatkal_ui_key_format_v1', JSON.stringify(uiKeyFormat));
+                          setUiKeyFormatSavedMsg('UI key display format saved locally.');
+                        } catch {
+                          setUiKeyFormatSavedMsg('Could not persist to localStorage.');
+                        }
+                      }}
+                    >
+                      Save Display Format
+                    </button>
+                  </div>
+
+                  {uiKeyFormatSavedMsg && (
+                    <div className="pill pill-ok" style={{ alignSelf: 'flex-start', padding: '6px 12px', borderRadius: 10 }}>
+                      {uiKeyFormatSavedMsg}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </section>
         </div>
       )}

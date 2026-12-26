@@ -107,7 +107,7 @@ export function LoginPage() {
 
   return (
     <div
-      className="cyber-shell"
+      className="cyber-shell login-aurora-shell"
       style={{
         display: 'flex',
         flexDirection: 'column',
@@ -117,7 +117,10 @@ export function LoginPage() {
         gap: 22,
       }}
     >
-      <div className="cyber-grid-overlay" />
+      <div className="cyber-grid-overlay cyber-grid-overlay--animated" />
+      <div className="aurora-orb aurora-orb--1" />
+      <div className="aurora-orb aurora-orb--2" />
+      <div className="aurora-orb aurora-orb--3" />
 
       <main
         className="glass-card glass-card-3d"
@@ -211,13 +214,13 @@ export function LoginPage() {
           </div>
 
           {activeError && (
-            <div className="pill pill-danger" role="alert" style={{ padding: '9px 12px', borderRadius: 10 }}>
+            <div className="pill pill-danger login-error-shake" role="alert" style={{ padding: '9px 12px', borderRadius: 10 }}>
               {activeError}
             </div>
           )}
 
           <button type="submit" className="btn btn-primary" disabled={submitting} style={{ marginTop: 4 }}>
-            <ShieldCheck size={16} />
+            {submitting ? <span className="btn-spinner" aria-hidden="true" /> : <ShieldCheck size={16} />}
             {submitting ? 'Authenticating…' : 'Login to TATKAL PRO'}
           </button>
         </form>

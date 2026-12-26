@@ -11,16 +11,20 @@ export function BrandLogo({
       : '/brand/tatkal-pro-logo-light-text.svg';
 
   return (
-    <img
-      src={src}
-      alt="TATKAL PRO"
-      style={{
-        height,
-        width: 'auto',
-        maxWidth: '100%',
-        display: 'block',
-        objectFit: 'contain',
-      }}
-    />
+    <span className={`brand-logo-plate brand-logo-plate--${variant}`}>
+      <img
+        src={src}
+        alt="TATKAL PRO"
+        style={{
+          height,
+          width: 'auto',
+          maxWidth: '100%',
+          display: 'block',
+          objectFit: 'contain',
+          position: 'relative',
+          zIndex: 1,
+        }}
+      />
+    </span>
   );
 }

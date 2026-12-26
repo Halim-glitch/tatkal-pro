@@ -70,6 +70,37 @@ html, body, #root {
   100% { background-position: 200% 0; }
 }
 
+@keyframes floatOrb1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -22px, 0) scale(1.06); }
+}
+
+@keyframes floatOrb2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-24px, 20px, 0) scale(1.08); }
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 40px 40px, 40px 40px; }
+}
+
+@keyframes sheenFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes logoShimmer {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  55%, 100% { transform: translateX(240%) skewX(-22deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .cyber-shell {
   position: relative;
   min-height: 100vh;
@@ -112,17 +143,154 @@ html, body, #root {
     0 2px 6px rgba(37, 99, 235, 0.06);
 }
 
+.cyber-grid-overlay--animated {
+  animation: gridDrift 26s linear infinite;
+}
+
+.login-aurora-shell {
+  background:
+    radial-gradient(52% 45% at 10% 10%, rgba(99, 102, 241, 0.22) 0%, transparent 62%),
+    radial-gradient(48% 42% at 90% 14%, rgba(6, 182, 212, 0.2) 0%, transparent 60%),
+    radial-gradient(44% 40% at 16% 88%, rgba(16, 185, 129, 0.18) 0%, transparent 60%),
+    radial-gradient(48% 44% at 86% 86%, rgba(245, 158, 11, 0.16) 0%, transparent 60%),
+    radial-gradient(42% 38% at 52% 48%, rgba(139, 92, 246, 0.12) 0%, transparent 62%),
+    linear-gradient(155deg, #f8fafc 0%, #eef2ff 50%, #ecfeff 100%);
+}
+
+.aurora-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(52px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.aurora-orb--1 {
+  width: 340px;
+  height: 340px;
+  top: -70px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.34), rgba(6, 182, 212, 0.16) 65%, transparent);
+  animation: floatOrb1 13s ease-in-out infinite;
+}
+
+.aurora-orb--2 {
+  width: 320px;
+  height: 320px;
+  bottom: -80px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28), rgba(245, 158, 11, 0.16) 65%, transparent);
+  animation: floatOrb2 15s ease-in-out infinite;
+}
+
+.aurora-orb--3 {
+  width: 240px;
+  height: 240px;
+  top: 42%;
+  right: 12%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.22), rgba(59, 130, 246, 0.12) 65%, transparent);
+  animation: floatOrb1 18s ease-in-out infinite reverse;
+}
+
 .glass-card-3d {
-  border-color: #cbd5e1;
+  position: relative;
+  border-color: transparent;
+  background:
+    linear-gradient(#ffffff, #f8fafc) padding-box,
+    linear-gradient(125deg, #4f46e5, #06b6d4, #10b981, #f59e0b, #8b5cf6, #4f46e5) border-box;
+  border: 2px solid transparent;
+  background-size: 100% 100%, 260% 260%;
   box-shadow:
-    0 20px 50px rgba(15, 23, 42, 0.09),
-    0 4px 16px rgba(37, 99, 235, 0.08);
-  animation: fadeRiseIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    0 24px 56px rgba(15, 23, 42, 0.12),
+    0 6px 20px rgba(79, 70, 229, 0.12);
+  animation:
+    fadeRiseIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both,
+    sheenFlow 9s ease infinite;
 }
 
 .glass-card-3d:hover {
-  transform: translateY(-1px);
-  border-color: #93c5fd;
+  transform: translateY(-2px);
+  box-shadow:
+    0 28px 62px rgba(15, 23, 42, 0.14),
+    0 8px 24px rgba(6, 182, 212, 0.16);
+}
+
+.brand-logo-plate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%) padding-box,
+    linear-gradient(120deg, #38bdf8, #818cf8, #34d399, #fbbf24, #c084fc) border-box;
+  border: 1.5px solid transparent;
+  box-shadow:
+    0 8px 22px rgba(15, 23, 42, 0.18),
+    0 2px 8px rgba(79, 70, 229, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-logo-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  animation: logoShimmer 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.brand-logo-plate:hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.22),
+    0 4px 12px rgba(6, 182, 212, 0.28);
+}
+
+.brand-logo-plate--dark {
+  background:
+    linear-gradient(135deg, #ffffff 0%, #eef2ff 55%, #ecfeff 100%) padding-box,
+    linear-gradient(120deg, #2563eb, #7c3aed, #059669, #d97706) border-box;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+}
+
+.btn-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spinSlow 0.7s linear infinite;
+}
+
+.pill-role-owner {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+.pill-role-admin {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  color: #5b21b6;
+  border: 1px solid #a78bfa;
+}
+.pill-role-master {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #1e40af;
+  border: 1px solid #60a5fa;
+}
+.pill-role-super_seller {
+  background: linear-gradient(135deg, #cffafe, #a5f3fc);
+  color: #155e75;
+  border: 1px solid #22d3ee;
+}
+.pill-role-seller {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  color: #065f46;
+  border: 1px solid #34d399;
 }
 
 .login-error-shake {
@@ -215,17 +383,21 @@ select.input-field {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  background: linear-gradient(125deg, #2563eb 0%, #4f46e5 45%, #7c3aed 75%, #06b6d4 100%);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
   border-color: #1d4ed8;
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  transition: background-position 0.4s ease, transform 0.14s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
+  background-position: 100% 50%;
   filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.34);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.36);
 }
 
 .btn-download-setup {
