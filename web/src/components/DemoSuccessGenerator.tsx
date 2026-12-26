@@ -820,8 +820,8 @@ export function DemoSuccessGenerator({ role }: DemoSuccessGeneratorProps) {
                     gap: 8,
                     padding: '8px 14px',
                     borderRadius: 10,
-                    border: `1px solid ${checked ? 'rgba(34, 211, 238, 0.5)' : 'rgba(148, 163, 184, 0.25)'}`,
-                    background: checked ? 'rgba(34, 211, 238, 0.12)' : 'rgba(15, 23, 42, 0.45)',
+                    border: `1px solid ${checked ? '#38bdf8' : '#cbd5e1'}`,
+                    background: checked ? '#eff6ff' : '#f8fafc',
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -847,8 +847,8 @@ export function DemoSuccessGenerator({ role }: DemoSuccessGeneratorProps) {
                 gap: 8,
                 padding: '8px 14px',
                 borderRadius: 10,
-                border: `1px solid ${web3Enabled ? 'rgba(168, 85, 247, 0.5)' : 'rgba(148, 163, 184, 0.25)'}`,
-                background: web3Enabled ? 'rgba(168, 85, 247, 0.14)' : 'rgba(15, 23, 42, 0.45)',
+                border: `1px solid ${web3Enabled ? '#c084fc' : '#cbd5e1'}`,
+                background: web3Enabled ? '#f5f3ff' : '#f8fafc',
                 fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -1090,8 +1090,8 @@ export function DemoSuccessGenerator({ role }: DemoSuccessGeneratorProps) {
                       key={item.id}
                       style={{
                         borderRadius: 14,
-                        border: `1.5px solid ${checked ? 'rgba(34, 211, 238, 0.75)' : 'rgba(148, 163, 184, 0.22)'}`,
-                        background: 'rgba(15, 23, 42, 0.55)',
+                        border: `1.5px solid ${checked ? '#2563eb' : '#e2e8f0'}`,
+                        background: '#ffffff',
                         padding: 10,
                         display: 'flex',
                         flexDirection: 'column',
@@ -1112,7 +1112,7 @@ export function DemoSuccessGenerator({ role }: DemoSuccessGeneratorProps) {
                       />
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                         <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
-                          ID: <strong style={{ color: '#e2e8f0' }}>{item.irctc_user_id}</strong> • {item.pnr_masked}
+                          ID: <strong style={{ color: '#0f172a' }}>{item.irctc_user_id}</strong> • {item.pnr_masked}
                         </span>
                         <div style={{ display: 'flex', gap: 6 }}>
                           <button type="button" className="btn btn-secondary btn-sm" onClick={() => triggerDownload(item)}>

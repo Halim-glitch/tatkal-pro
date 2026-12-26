@@ -115,7 +115,7 @@ export function EvidenceModal({
           style={{
             padding: 14,
             borderRadius: 'var(--radius-md)',
-            background: 'rgba(8, 12, 22, 0.72)',
+            background: '#f8fafc',
             border: '1px solid var(--border-glass)',
             display: 'grid',
             gap: 10,

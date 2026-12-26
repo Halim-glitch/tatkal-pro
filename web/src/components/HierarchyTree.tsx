@@ -30,7 +30,7 @@ export function HierarchyTree({
             gap: 10,
             padding: '10px 14px',
             borderRadius: 'var(--radius-md)',
-            background: depth === 0 ? 'rgba(0, 229, 255, 0.08)' : 'rgba(15, 23, 42, 0.72)',
+            background: depth === 0 ? '#eff6ff' : '#ffffff',
             border: `1px solid ${depth === 0 ? 'rgba(0, 229, 255, 0.35)' : 'var(--border-glass)'}`,
           }}
         >

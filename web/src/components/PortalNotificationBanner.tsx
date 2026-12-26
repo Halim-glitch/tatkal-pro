@@ -88,8 +88,8 @@ export function PortalNotificationBanner({
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 12,
-            borderColor: 'rgba(0, 229, 255, 0.25)',
-            background: 'rgba(8, 22, 42, 0.72)',
+            borderColor: '#bae6fd',
+            background: '#f0f9ff',
           }}
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, fontSize: 12.5 }}>
@@ -159,8 +159,8 @@ export function PortalNotificationBanner({
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 10,
-              borderColor: isDue ? 'rgba(245, 158, 11, 0.45)' : 'rgba(0, 229, 255, 0.3)',
-              background: isDue ? 'rgba(120, 53, 15, 0.25)' : 'rgba(15, 23, 42, 0.78)',
+              borderColor: isDue ? '#fcd34d' : '#bfdbfe',
+              background: isDue ? '#fffbeb' : '#eff6ff',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

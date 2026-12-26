@@ -132,7 +132,7 @@ export function SoftwareDownloadSection() {
           style={{
             padding: '14px 16px',
             borderRadius: 'var(--radius-md)',
-            background: 'rgba(15, 23, 42, 0.7)',
+            background: '#f8fafc',
             border: '1px solid var(--border-glass)',
             fontSize: 13,
             color: 'var(--text-secondary)',
@@ -172,7 +172,7 @@ export function SoftwareDownloadSection() {
               gap: 10,
               padding: 12,
               borderRadius: 'var(--radius-md)',
-              background: 'rgba(8, 12, 22, 0.72)',
+              background: '#f8fafc',
               border: '1px solid var(--border-glass)',
               fontSize: 12.5,
             }}
@@ -210,7 +210,7 @@ export function SoftwareDownloadSection() {
             style={{
               padding: '10px 12px',
               borderRadius: 'var(--radius-sm)',
-              background: 'rgba(6, 10, 18, 0.85)',
+              background: '#f1f5f9',
               border: '1px solid rgba(148, 163, 184, 0.14)',
             }}
           >

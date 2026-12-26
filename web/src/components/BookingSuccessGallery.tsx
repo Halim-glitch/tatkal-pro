@@ -350,7 +350,7 @@ export function BookingSuccessGallery({
             padding: '9px 12px',
             marginBottom: 14,
             borderRadius: 10,
-            background: 'rgba(15, 23, 42, 0.5)',
+            background: '#f8fafc',
             border: '1px solid rgba(148, 163, 184, 0.16)',
           }}
         >

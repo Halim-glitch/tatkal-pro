@@ -133,8 +133,8 @@ export const BillingSettlementModal: React.FC<Props> = ({ member, onClose, onSuc
   const boxStyle: React.CSSProperties = {
     padding: '10px 12px',
     borderRadius: 10,
-    background: 'rgba(15, 23, 42, 0.55)',
-    border: '1px solid rgba(148, 163, 184, 0.16)',
+    background: '#f8fafc',
+    border: '1px solid #e2e8f0',
   };
 
   return (

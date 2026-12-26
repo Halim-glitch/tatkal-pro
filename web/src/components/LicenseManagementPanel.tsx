@@ -413,9 +413,9 @@ export function LicenseManagementPanel({
           style={{
             padding: '16px 20px',
             borderRadius: 'var(--radius-lg)',
-            background: 'linear-gradient(125deg, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.18) 55%, rgba(234, 88, 12, 0.2) 100%)',
-            border: '2px solid rgba(251, 191, 36, 0.72)',
-            boxShadow: '0 8px 28px rgba(245, 158, 11, 0.22)',
+            background: 'linear-gradient(125deg, #fffbeb 0%, #fef3c7 100%)',
+            border: '2px solid #f59e0b',
+            boxShadow: '0 8px 24px rgba(245, 158, 11, 0.16)',
             display: 'flex',
             flexDirection: 'column',
             gap: 12,
@@ -423,10 +423,10 @@ export function LicenseManagementPanel({
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 900, letterSpacing: '0.02em', color: '#fef08a', lineHeight: 1.25 }}>
+              <div style={{ fontSize: 20, fontWeight: 900, letterSpacing: '0.02em', color: '#78350f', lineHeight: 1.25 }}>
                 SPECIAL OFFER: BUY {rules.promoOfferBuyCount} KEYS, GET {rules.promoOfferFreeCount} FREE!
               </div>
-              <div style={{ fontSize: 13, color: '#fde68a', marginTop: 4, fontWeight: 600 }}>
+              <div style={{ fontSize: 13, color: '#92400e', marginTop: 4, fontWeight: 700 }}>
                 Seller Progress: {sellerBonus?.sold_count ?? 0} sold key(s) • Earned Free: {sellerBonus?.earned_free_total ?? 0} • Claimed:{' '}
                 {sellerBonus?.claimed_free_total ?? 0}
               </div>
@@ -473,15 +473,15 @@ export function LicenseManagementPanel({
               style={{
                 padding: '10px 12px',
                 borderRadius: 'var(--radius-md)',
-                background: 'rgba(15, 23, 42, 0.65)',
-                border: '1px solid rgba(251, 191, 36, 0.45)',
+                background: '#ffffff',
+                border: '1px solid #fcd34d',
                 display: 'flex',
                 flexWrap: 'wrap',
                 gap: 8,
                 alignItems: 'center',
               }}
             >
-              <span style={{ fontSize: 12, fontWeight: 700, color: '#fef08a' }}>Claimed Free Keys:</span>
+              <span style={{ fontSize: 12, fontWeight: 700, color: '#92400e' }}>Claimed Free Keys:</span>
               {claimedBonusKeys.map((k) => (
                 <button
                   key={k.id}
@@ -492,7 +492,7 @@ export function LicenseManagementPanel({
                     setCopiedId(k.id);
                     setTimeout(() => setCopiedId(null), 1500);
                   }}
-                  style={{ fontFamily: 'monospace', color: '#fef08a', borderColor: 'rgba(251, 191, 36, 0.4)' }}
+                  style={{ fontFamily: 'monospace', color: '#78350f', borderColor: '#f59e0b', background: '#fffbeb' }}
                 >
                   {k.full_key}
                   {copiedId === k.id ? <Check size={12} /> : <Copy size={12} />}
@@ -818,7 +818,7 @@ export function LicenseManagementPanel({
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 6 }}>
                 {latestDemoKeys.map((dk) => (
-                  <div key={dk.id} className="mono" style={{ fontSize: 11.5, padding: '5px 8px', background: 'rgba(8,14,28,0.65)', borderRadius: 6, display: 'flex', justifyContent: 'space-between', gap: 6 }}>
+                  <div key={dk.id} className="mono" style={{ fontSize: 11.5, padding: '5px 8px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 6, display: 'flex', justifyContent: 'space-between', gap: 6 }}>
                     <span>{String(dk.serial).padStart(2, '0')}. {dk.license_key}</span>
                   </div>
                 ))}
@@ -875,7 +875,7 @@ export function LicenseManagementPanel({
               padding: '9px 12px',
               marginBottom: 14,
               borderRadius: 10,
-              background: 'rgba(15, 23, 42, 0.5)',
+              background: '#f8fafc',
               border: '1px solid rgba(148, 163, 184, 0.16)',
             }}
           >

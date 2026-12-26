@@ -106,7 +106,7 @@ export function QuotaModal({
             gap: 10,
             padding: 12,
             borderRadius: 10,
-            background: 'rgba(15, 23, 42, 0.72)',
+            background: '#f8fafc',
             border: '1px solid var(--border-glass)',
             marginBottom: 14,
             fontSize: 12,

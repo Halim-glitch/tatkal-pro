@@ -108,7 +108,7 @@ export function DashboardShell({
             style={{
               padding: 13,
               borderRadius: 'var(--radius-md)',
-              background: 'linear-gradient(155deg, rgba(19, 34, 68, 0.86), rgba(9, 15, 34, 0.94))',
+              background: 'linear-gradient(155deg, #f8fafc, #eff6ff)',
               border: '1px solid rgba(96, 165, 250, 0.26)',
               boxShadow: 'inset 0 1px 0 rgba(224, 242, 254, 0.14)',
               display: 'flex',
@@ -184,7 +184,7 @@ export function DashboardShell({
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 10,
-                background: 'linear-gradient(125deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.12) 55%, rgba(139, 92, 246, 0.14))',
+                background: 'linear-gradient(125deg, #ecfdf5, #eff6ff 55%, #f5f3ff)',
                 borderColor: 'rgba(56, 189, 248, 0.38)',
               }}
             >

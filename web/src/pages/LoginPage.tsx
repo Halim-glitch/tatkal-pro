@@ -291,9 +291,9 @@ export function LoginPage() {
                 onClick={() => void handleCreateLoginDemoKey()}
                 disabled={creatingDemo}
                 style={{
-                  borderColor: 'rgba(168, 85, 247, 0.55)',
-                  background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(14, 165, 233, 0.16))',
-                  color: '#f8fafc',
+                  borderColor: '#c4b5fd',
+                  background: 'linear-gradient(135deg, #f5f3ff, #eff6ff)',
+                  color: '#4c1d95',
                 }}
               >
                 <KeyRound size={15} />
@@ -301,7 +301,7 @@ export function LoginPage() {
               </button>
 
               {demoError && (
-                <div className="pill pill-danger" role="alert" style={{ padding: '8px 12px', borderRadius: 10 }}>
+                <div className="pill pill-danger login-error-shake" role="alert" style={{ padding: '8px 12px', borderRadius: 10 }}>
                   {demoError}
                 </div>
               )}

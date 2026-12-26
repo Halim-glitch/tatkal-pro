@@ -636,9 +636,9 @@ export function OwnerBroadcastsPanel({
                 style={{
                   padding: '10px 14px',
                   borderRadius: 10,
-                  background: 'linear-gradient(125deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.14))',
-                  border: '1.5px solid rgba(251, 191, 36, 0.55)',
-                  color: '#fef08a',
+                  background: 'linear-gradient(125deg, #fffbeb, #fef3c7)',
+                  border: '1.5px solid #f59e0b',
+                  color: '#78350f',
                   fontSize: 15,
                   fontWeight: 900,
                   textAlign: 'center',

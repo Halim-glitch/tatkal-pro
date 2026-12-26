@@ -193,9 +193,9 @@ export function SuccessCardDesigner() {
                   textAlign: 'left',
                   padding: 8,
                   borderRadius: 10,
-                  border: active ? `2px solid ${t.borderColor}` : '1px solid rgba(148,163,184,0.25)',
-                  background: active ? 'rgba(34,211,238,0.12)' : 'rgba(15,23,42,0.5)',
-                  color: '#f8fafc',
+                  border: active ? `2px solid ${t.borderColor}` : '1px solid #e2e8f0',
+                  background: active ? '#eff6ff' : '#ffffff',
+                  color: '#0f172a',
                   cursor: 'pointer',
                 }}
               >
